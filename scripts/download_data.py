@@ -8,6 +8,9 @@ Japan Public Data License 1.0, which permits reuse with attribution.
   L01  Chika-Kouji benchmark land prices (地価公示, valued January 1), 2019-2026
   L02  Prefectural land price survey (都道府県地価調査, valued July 1),
        2015-2026 (MLIT publishes no 2014 file; 2015-2017 are shapefile-only)
+       Both surveys for Kumamoto (43) and, as a comparison group for the
+       fab-impact analysis, the other Kyushu prefectures: Fukuoka (40),
+       Saga (41), Nagasaki (42), Oita (44), Miyazaki (45), Kagoshima (46).
   A31  Flood inundation risk zones (洪水浸水想定区域), FY2012, Kumamoto
   A33  Landslide hazard warning zones (土砂災害警戒区域), FY2018, Kumamoto
   N03  Administrative boundaries (行政区域), 2023-01-01, Kumamoto
@@ -24,6 +27,7 @@ record. MLIT occasionally revises files; `--verify` reports any drift.
 
 Usage:
   python scripts/download_data.py           # fetch whatever is missing
+  python scripts/download_data.py --kumamoto-only  # skip the comparison prefectures
   python scripts/download_data.py --verify  # check local files against the manifest
 """
 
@@ -53,23 +57,26 @@ _SHAPEFILE = r"\.(shp|shx|dbf|prj)$|^KS-META-.*\.xml$"
 _NEEDS_GEOJSON = (r"\.geojson$",)
 _NEEDS_SHAPEFILE = (r"\.shp$", r"\.shx$", r"\.dbf$")
 
-PREFECTURES = ["43"]  # Kumamoto
+KUMAMOTO = "43"
+KYUSHU_CONTROLS = ["40", "41", "42", "44", "45", "46"]
 
-# (url path under BASE_URL, target folder under data/raw, keep regex, required patterns)
-DATASETS = [
-    *(
-        (f"L01/L01-{yy}/L01-{yy}_{pref}_GML.zip", f"chika_kouji/L01-{yy}_{pref}_GML", _GEOJSON, _NEEDS_GEOJSON)
-        for pref in PREFECTURES for yy in range(19, 27)
-    ),
-    *(
-        (f"L02/L02-{yy}/L02-{yy}_{pref}_GML.zip", f"prefectural_survey/L02-{yy}_{pref}_GML",
-         *((_SHAPEFILE, _NEEDS_SHAPEFILE) if yy < 18 else (_GEOJSON, _NEEDS_GEOJSON)))
-        for pref in PREFECTURES for yy in range(15, 27)
-    ),
-    ("A31/A31-12/A31-12_43_GML.zip", "hazards/A31_43_GML", _SHAPEFILE, _NEEDS_SHAPEFILE),
-    ("A33/A33-18/A33-18_43_GML.zip", "hazards/A33_43_GML", _SHAPEFILE, _NEEDS_SHAPEFILE),
-    ("N03/N03-2023/N03-20230101_43_GML.zip", "hazards/N03_43_GML", _GEOJSON, _NEEDS_GEOJSON),
-]
+
+def datasets(prefectures: list[str]) -> list[tuple]:
+    """(url path under BASE_URL, target folder under data/raw, keep regex, required patterns)."""
+    return [
+        *(
+            (f"L01/L01-{yy}/L01-{yy}_{pref}_GML.zip", f"chika_kouji/L01-{yy}_{pref}_GML", _GEOJSON, _NEEDS_GEOJSON)
+            for pref in prefectures for yy in range(19, 27)
+        ),
+        *(
+            (f"L02/L02-{yy}/L02-{yy}_{pref}_GML.zip", f"prefectural_survey/L02-{yy}_{pref}_GML",
+             *((_SHAPEFILE, _NEEDS_SHAPEFILE) if yy < 18 else (_GEOJSON, _NEEDS_GEOJSON)))
+            for pref in prefectures for yy in range(15, 27)
+        ),
+        ("A31/A31-12/A31-12_43_GML.zip", "hazards/A31_43_GML", _SHAPEFILE, _NEEDS_SHAPEFILE),
+        ("A33/A33-18/A33-18_43_GML.zip", "hazards/A33_43_GML", _SHAPEFILE, _NEEDS_SHAPEFILE),
+        ("N03/N03-2023/N03-20230101_43_GML.zip", "hazards/N03_43_GML", _GEOJSON, _NEEDS_GEOJSON),
+    ]
 
 
 def _is_complete(folder: str, required: tuple) -> bool:
@@ -125,10 +132,10 @@ def _load_manifest() -> dict:
     return {}
 
 
-def verify() -> int:
+def verify(selected: list[tuple]) -> int:
     manifest = _load_manifest()
     problems = []
-    for url_path, folder, _, _ in DATASETS:
+    for url_path, folder, _, _ in selected:
         target = os.path.join(RAW_DIR, folder)
         entry = manifest.get(folder)
         if entry is None:
@@ -139,21 +146,24 @@ def verify() -> int:
             problems.append(f"{folder}: files differ from the manifest (MLIT revision or local change)")
     for p in problems:
         print("  " + p)
-    print(f"{len(DATASETS) - len(problems)} of {len(DATASETS)} datasets match the manifest.")
+    print(f"{len(selected) - len(problems)} of {len(selected)} datasets match the manifest.")
     return 1 if problems else 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--verify", action="store_true", help="check local files against the manifest")
+    parser.add_argument("--kumamoto-only", action="store_true",
+                        help="skip the other Kyushu prefectures (the fab-impact comparison group)")
     args = parser.parse_args()
+    selected = datasets([KUMAMOTO] if args.kumamoto_only else [KUMAMOTO, *KYUSHU_CONTROLS])
     if args.verify:
-        return verify()
+        return verify(selected)
 
     print(f"Source: {BASE_URL} (MLIT, Japan Public Data License 1.0)")
     manifest = _load_manifest()
     today = datetime.date.today().isoformat()
-    for url_path, folder, keep, required in DATASETS:
+    for url_path, folder, keep, required in selected:
         target = os.path.join(RAW_DIR, folder)
         if _is_complete(target, required):
             print(f"  skip  {folder} (already present)")

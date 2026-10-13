@@ -4,6 +4,9 @@ Shared loader for MLIT's two official land-price surveys.
   L01  Chika-Kouji (地価公示): national survey, valued January 1
   L02  Prefectural survey (都道府県地価調査): valued July 1
 
+Each survey is loaded per prefecture: Kumamoto (43) for the main analysis,
+and the other Kyushu prefectures as the fab-impact comparison group.
+
 Both publish one record per benchmark plot per year with the plot's official
 number (municipality code, land-use code, serial) and the number it had the
 previous year. Following those links, rather than matching coordinates, keeps
@@ -12,6 +15,7 @@ MLIT replaces a plot with a different site (those records have no
 previous-year number).
 """
 
+import dataclasses
 import glob
 import json
 import os
@@ -30,7 +34,7 @@ _NUMERIC = ["price", "published_change_pct", "lot_area_m2", "road_width_m",
 _OPTIONAL = ["published_change_pct", "zoning", "planning_area", "prev_muni_code", "common_point"]
 
 STAGE1_COLUMNS = [
-    "point_id", "plot_id", "site_id", "survey", "number", "muni_code", "municipality",
+    "point_id", "plot_id", "site_id", "survey", "pref_code", "number", "muni_code", "municipality",
     "valuation_year", "post_announcement", "latitude", "longitude",
     "past_year_price", "current_year_price", "published_change_pct",
     "land_use", "current_use", "lot_area_m2", "road_width_m",
@@ -48,9 +52,14 @@ class Survey:
     years: list[int]
     schemas: dict[tuple, dict]
     valuation_month: int           # 1 = January 1, 7 = July 1
-    stage1_path: str
     id_prefix: str = ""            # prepended to plot ids so the surveys never collide
     excluded_use_codes: tuple = field(default_factory=tuple)
+    pref_code: str = config.KUMAMOTO
+
+    def for_prefecture(self, pref_code: str) -> "Survey":
+        """The same survey for another prefecture. Plot numbers start with the
+        5-digit municipality code, so ids never collide across prefectures."""
+        return dataclasses.replace(self, pref_code=pref_code)
 
     def schema_for_year(self, year: int) -> dict:
         for (lo, hi), cols in self.schemas.items():
@@ -60,7 +69,7 @@ class Survey:
 
     def data_path(self, year: int) -> str:
         """The year's GeoJSON, or its shapefile for years MLIT published only as shapefiles."""
-        folder = os.path.join(self.raw_dir, f"{self.code}-{str(year)[2:]}_43_GML")
+        folder = os.path.join(self.raw_dir, f"{self.code}-{str(year)[2:]}_{self.pref_code}_GML")
         found = glob.glob(os.path.join(folder, "*.geojson")) or glob.glob(os.path.join(folder, "*.shp"))
         if not found:
             raise FileNotFoundError(
@@ -108,12 +117,12 @@ def load_year(survey: Survey, year: int) -> pd.DataFrame:
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df["year"] = pd.to_numeric(df["year"], errors="coerce").astype("int64")
     if (df["year"] != year).any():
-        raise ValueError(f"{survey.code} {year} file contains records for other years: {df['year'].unique()}")
+        raise ValueError(f"{survey.code}/{survey.pref_code} {year} file has records for other years: {df['year'].unique()}")
 
     df = df[~df["use_code"].isin(survey.excluded_use_codes)].reset_index(drop=True)
     df["number"] = df["muni_code"] + "-" + df["use_code"] + "-" + df["serial"]
     df["prev_number"] = df["prev_muni_code"] + "-" + df["prev_use_code"] + "-" + df["prev_serial"]
-    log.info("  %s %d: %d records loaded", survey.code, year, len(df))
+    log.info("  %s/%s %d: %d records loaded", survey.code, survey.pref_code, year, len(df))
     return df
 
 
@@ -151,6 +160,7 @@ def build_transitions(survey: Survey, frames: dict[int, pd.DataFrame]) -> pd.Dat
 
     df = df.rename(columns={"year": "valuation_year", "price": "current_year_price"})
     df["survey"] = survey.code
+    df["pref_code"] = survey.pref_code
     df["site_id"] = df["plot_id"]
     df["point_id"] = df["plot_id"] + "_Y" + df["valuation_year"].astype(str)
     df["municipality"] = df["muni_code"].map(config.MUNI_NAMES).fillna(df["muni_code"])
@@ -161,12 +171,14 @@ def build_transitions(survey: Survey, frames: dict[int, pd.DataFrame]) -> pd.Dat
     return df[STAGE1_COLUMNS]
 
 
-def validate_kumamoto_bbox(df: pd.DataFrame) -> pd.Series:
-    """Mask of rows outside Kumamoto Prefecture's bounding box: a coarse check for garbled coordinates."""
-    return (
-        ~df["latitude"].between(config.LAT_MIN, config.LAT_MAX, inclusive="neither")
-        | ~df["longitude"].between(config.LON_MIN, config.LON_MAX, inclusive="neither")
-    )
+def outside_bbox(df: pd.DataFrame, pref_code: str) -> pd.Series:
+    """Mask of rows outside the prefecture's bounding box: a coarse check for garbled coordinates."""
+    if pref_code == config.KUMAMOTO:
+        lat, lon = (config.LAT_MIN, config.LAT_MAX), (config.LON_MIN, config.LON_MAX)
+    else:
+        lat = (config.KYUSHU_LAT_MIN, config.KYUSHU_LAT_MAX)
+        lon = (config.KYUSHU_LON_MIN, config.KYUSHU_LON_MAX)
+    return ~df["latitude"].between(*lat, inclusive="neither") | ~df["longitude"].between(*lon, inclusive="neither")
 
 
 def validate(survey: Survey, df: pd.DataFrame) -> pd.DataFrame:
@@ -177,16 +189,21 @@ def validate(survey: Survey, df: pd.DataFrame) -> pd.DataFrame:
     if dup_count:
         errors.append(f"{dup_count} duplicate point_id value(s).")
 
-    bad_muni = ~df["municipality"].isin(config._VALID_MUNIS)
+    # Municipality names are only kept for Kumamoto; elsewhere the code must at
+    # least belong to the prefecture.
+    if survey.pref_code == config.KUMAMOTO:
+        bad_muni = ~df["municipality"].isin(config._VALID_MUNIS)
+    else:
+        bad_muni = ~df["muni_code"].str.startswith(survey.pref_code)
     if bad_muni.any():
         errors.append(f"Unrecognised municipality codes: {df.loc[bad_muni, 'muni_code'].unique().tolist()}")
 
     # Files up to 2023 are in JGD2000 (EPSG:4612) and from 2024 in JGD2011;
     # both agree with WGS84 to well under a metre here, so no transform is
     # needed. This check only catches coordinates that are outright wrong.
-    oob = validate_kumamoto_bbox(df)
+    oob = outside_bbox(df, survey.pref_code)
     if oob.any():
-        errors.append(f"{oob.sum()} record(s) fall outside Kumamoto Prefecture's bounding box.")
+        errors.append(f"{oob.sum()} record(s) fall outside the prefecture's bounding box.")
 
     for col in ("past_year_price", "current_year_price"):
         if df[col].isna().any() or df[col].le(0).any():
@@ -219,7 +236,7 @@ def validate(survey: Survey, df: pd.DataFrame) -> pd.DataFrame:
             errors.append(f"{missing_rate.sum()} transition(s) in published-rate years have no published rate.")
 
     if errors:
-        raise ValueError(f"{survey.code} stage 1 validation failed:\n  • " + "\n  • ".join(errors))
+        raise ValueError(f"{survey.code}/{survey.pref_code} stage 1 validation failed:\n  • " + "\n  • ".join(errors))
 
     df = df.copy()
     df["past_year_price"] = df["past_year_price"].astype("int64")
@@ -251,3 +268,21 @@ def match_common_sites(l01_frames: dict[int, pd.DataFrame], l02_frames: dict[int
              flagged=("common_point", "any"), years=("year", "nunique"))
         .reset_index().rename(columns={"plot_id_l02": "l02_plot_id"})
     )
+
+
+PRICE_COLUMNS = ["survey", "pref_code", "plot_id", "site_id", "year", "price", "source",
+                 "latitude", "longitude", "muni_code", "land_use", "planning_area"]
+
+
+def price_records(survey: Survey, frames: dict[int, pd.DataFrame], site_ids: dict | None = None) -> pd.DataFrame:
+    """One row per plot and year from the yearly files, in the canonical price-table layout."""
+    df = pd.concat(frames.values(), ignore_index=True)
+    out = pd.DataFrame({
+        "survey": survey.code, "pref_code": survey.pref_code, "plot_id": df["plot_id"],
+        "year": df["year"], "price": df["price"], "source": "yearly",
+        "latitude": df["latitude"], "longitude": df["longitude"], "muni_code": df["muni_code"],
+        "land_use": df["use_code"].map(config.LAND_USE_CODES).fillna("other"),
+        "planning_area": df["planning_area"].map(config.PLANNING_AREAS),
+    })
+    out["site_id"] = out["plot_id"].map(site_ids or {}).fillna(out["plot_id"])
+    return out[PRICE_COLUMNS]

@@ -33,6 +33,9 @@ STAGE2_GEOPARQUET_PATH = os.path.join(PROCESSED_DIR, "stage2.geoparquet")
 STAGE1_L02_PATH = os.path.join(PROCESSED_DIR, "stage1_l02.csv")
 STAGE2_L02_PATH = os.path.join(PROCESSED_DIR, "stage2_l02.csv")
 COMMON_SITES_PATH = os.path.join(PROCESSED_DIR, "common_sites.csv")
+# Every plot-year price from both surveys in all Kyushu prefectures, plus the
+# L01 2013-2018 history: the single source the fab-impact stage reads.
+PLOT_PRICES_PATH = os.path.join(PROCESSED_DIR, "plot_prices.parquet")
 SPATIAL_DIAGNOSTICS_PATH = os.path.join(ANALYSIS_DIR, "spatial_diagnostics.json")
 FORECAST_PREDICTIONS_PATH = os.path.join(ANALYSIS_DIR, "forecast_predictions.csv")
 
@@ -61,6 +64,18 @@ L02_YEARS = list(range(2015, 2027))  # L02 (prefectural survey, valued July 1); 
 # western Amakusa islands and the eastern Aso villages.
 LAT_MIN, LAT_MAX = 32.0, 33.25
 LON_MIN, LON_MAX = 129.9, 131.4
+
+# The other Kyushu prefectures supply the comparison group for the fab-impact
+# analysis: far enough away not to be affected by the fab, and with periurban
+# land like the fab towns.
+KUMAMOTO = "43"
+KYUSHU_CONTROL_PREFS = ["40", "41", "42", "44", "45", "46"]
+PREF_NAMES = {"40": "Fukuoka", "41": "Saga", "42": "Nagasaki", "43": "Kumamoto",
+              "44": "Oita", "45": "Miyazaki", "46": "Kagoshima"}
+# Coarse box for the comparison prefectures, including Kagoshima's southern
+# islands; like the Kumamoto box it only catches garbled coordinates.
+KYUSHU_LAT_MIN, KYUSHU_LAT_MAX = 24.0, 34.8   # north edge: Tsushima (Nagasaki) reaches 34.7 N
+KYUSHU_LON_MIN, KYUSHU_LON_MAX = 128.0, 132.5
 
 # WGS84 centroid of the JASM (TSMC/Sony/Denso JV) semiconductor fab site,
 # Kikuyo-cho, Kumamoto.
@@ -172,7 +187,8 @@ LAND_USE_CODES = {
 
 # 都市計画区域区分: urbanization promotion area, urbanization control area,
 # and planning areas with no such split.
-PLANNING_AREAS = {"市街化": "urbanization", "調区": "control", "非線引": "undivided", "都計外": "outside"}
+PLANNING_AREAS = {"市街化": "urbanization", "調区": "control", "非線引": "undivided", "都計外": "outside",
+                  "準都計": "quasi-planning"}  # 準都計 appears in Fukuoka, Saga and Oita only
 
 # JIS X 0402 municipality codes present in Kumamoto prefecture (43) dataset.
 #

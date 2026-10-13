@@ -37,14 +37,12 @@ from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.lines import Line2D
 
 from src import config, geo_utils, plot_style
-from src.data_sources import chika_kouji, land_price_survey, prefectural_survey
 from src.data_sources.hazards import load_admin_boundaries
 from src.logging_utils import get_logger
 
 log = get_logger(__name__)
 
 
-PANEL_FIRST_YEAR = 2013          # first L01 price year, so the first annual change is 2014
 HISTORY_RELEASE_YEAR = 2021      # last release before the announcement
 REFERENCE_YEAR = 2021            # event-study coefficients are relative to this year
 TREATMENT_RADIUS_KM = 10
@@ -67,43 +65,30 @@ MAP_FIGURE = os.path.join(config.FIGURES_DIR, "fab_map.png")
 
 
 # ── Data ──────────────────────────────────────────────────────────────────────
-def _survey_panel(survey: str, prices: pd.DataFrame, frames: dict[int, pd.DataFrame],
-                  site_ids: dict[str, str]) -> pd.DataFrame:
-    """Annual % change per plot from (plot_id, year, price) rows, with location and site."""
-    prev = prices.assign(year=prices["year"] + 1).rename(columns={"price": "prev_price"})
-    panel = prices.merge(prev, on=["plot_id", "year"])
+def load_prices() -> pd.DataFrame:
+    """The stage-1 price table: every plot-year price, both surveys, all loaded prefectures."""
+    if not os.path.isfile(config.PLOT_PRICES_PATH):
+        raise FileNotFoundError(f"{config.PLOT_PRICES_PATH} missing. Run stage 1 first.")
+    return pd.read_parquet(config.PLOT_PRICES_PATH)
+
+
+def build_panel(prices: pd.DataFrame) -> pd.DataFrame:
+    """One row per plot and year with the annual % price change."""
+    p = prices[["survey", "pref_code", "plot_id", "site_id", "year", "price"]]
+    prev = p[["plot_id", "year", "price"]].assign(year=p["year"] + 1).rename(columns={"price": "prev_price"})
+    panel = p.merge(prev, on=["plot_id", "year"])
     panel["pct_change"] = (panel["price"] - panel["prev_price"]) / panel["prev_price"] * 100.0
 
-    latest = (
-        pd.concat([f[["plot_id", "year", "latitude", "longitude", "muni_code"]] for f in frames.values()])
-        .sort_values("year").groupby("plot_id").last().drop(columns="year")
-    )
+    # Location and attributes from each plot's latest record.
+    latest = (prices.sort_values("year").groupby("plot_id")
+              [["latitude", "longitude", "muni_code", "land_use", "planning_area"]].last())
     panel = panel.join(latest, on="plot_id")
-    panel["survey"] = survey
-    panel["site_id"] = panel["plot_id"].map(site_ids).fillna(panel["plot_id"])
-    return panel
-
-
-def build_panel(l01_frames: dict[int, pd.DataFrame], l02_frames: dict[int, pd.DataFrame],
-                common_sites: pd.DataFrame) -> pd.DataFrame:
-    """One row per plot and year with the annual % price change, both surveys."""
-    l01_prices = pd.concat([f[["plot_id", "year", "price"]] for f in l01_frames.values()], ignore_index=True)
-    history = chika_kouji.price_history(l01_frames, HISTORY_RELEASE_YEAR, PANEL_FIRST_YEAR)
-    l01_prices = pd.concat([history[history["year"] < config.YEARS[0]], l01_prices], ignore_index=True)
-    l02_prices = pd.concat([f[["plot_id", "year", "price"]] for f in l02_frames.values()], ignore_index=True)
-
-    site_ids = dict(zip(common_sites["l02_plot_id"], common_sites["l01_plot_id"]))
-    panel = pd.concat([
-        _survey_panel("L01", l01_prices, l01_frames, {}),
-        _survey_panel("L02", l02_prices, l02_frames, site_ids),
-    ], ignore_index=True)
-    panel["municipality"] = panel["muni_code"].map(config.MUNI_NAMES)
+    panel["municipality"] = panel["muni_code"].map(config.MUNI_NAMES).fillna(panel["muni_code"])
     panel["distance_to_jasm_km"] = geo_utils.distance_to_jasm_km(panel)
     panel["band"] = pd.cut(panel["distance_to_jasm_km"], [b[0] for b in BANDS] + [np.inf],
                            labels=[b[2] for b in BANDS], right=False)
     panel["post"] = panel["year"] >= config.FIRST_POST_VALUATION_YEAR
     panel["survey_year"] = panel["survey"] + "_" + panel["year"].astype(str)
-    panel["valuation_date"] = panel["year"] + np.where(panel["survey"] == "L02", 0.5, 0.0)
     return panel.sort_values(["survey", "plot_id", "year"]).reset_index(drop=True)
 
 
@@ -213,19 +198,21 @@ def ring_estimates(panel: pd.DataFrame, rings=RINGS_KM) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def cumulative_change(survey: str, frames: dict[int, pd.DataFrame]) -> pd.DataFrame:
-    """Price change from the 2021 valuation (last before the announcement) to the latest, for plots in both."""
-    first, last = HISTORY_RELEASE_YEAR, max(frames)
-    start = frames[first].set_index("plot_id")["price"].rename("price_first")
-    end = frames[last].set_index("plot_id")
-    plots = end[["muni_code", "use_code", "lot_area_m2", "latitude", "longitude", "price"]].join(start, how="inner")
-    plots = plots.rename(columns={"price": "price_last"})
-    plots["survey"] = survey
-    plots["municipality"] = plots["muni_code"].map(config.MUNI_NAMES)
-    plots["land_use"] = plots["use_code"].map(config.LAND_USE_CODES).fillna("other")
+def cumulative_change(prices: pd.DataFrame) -> pd.DataFrame:
+    """Price change from each survey's 2021 valuation (last before the announcement) to its latest."""
+    yearly = prices[prices["source"] == "yearly"]
+    out = []
+    for survey, sub in yearly.groupby("survey"):
+        last = sub["year"].max()
+        start = sub[sub["year"] == HISTORY_RELEASE_YEAR].set_index("plot_id")["price"].rename("price_first")
+        end = sub[sub["year"] == last].set_index("plot_id")
+        plots = end[["survey", "muni_code", "land_use", "latitude", "longitude", "price"]].join(start, how="inner")
+        out.append(plots.rename(columns={"price": "price_last"}))
+    plots = pd.concat(out)
+    plots["municipality"] = plots["muni_code"].map(config.MUNI_NAMES).fillna(plots["muni_code"])
     plots["distance_to_jasm_km"] = geo_utils.distance_to_jasm_km(plots)
     plots["cum_change"] = (plots["price_last"] / plots["price_first"] - 1) * 100
-    return plots.drop(columns=["muni_code", "use_code"]).reset_index()
+    return plots.drop(columns="muni_code").reset_index()
 
 
 # ── Figures ───────────────────────────────────────────────────────────────────
@@ -346,10 +333,9 @@ def plot_map(plots: pd.DataFrame, radius_km: float) -> None:
 # ── Main ──────────────────────────────────────────────────────────────────────
 def run() -> dict:
     log.info("Estimating the fab's effect on land prices.")
-    l01_frames = chika_kouji.load_years()
-    l02_frames = prefectural_survey.load_years()
-    common = land_price_survey.match_common_sites(l01_frames, l02_frames)
-    panel = build_panel(l01_frames, l02_frames, common)
+    prices = load_prices()
+    prices = prices[prices["pref_code"] == config.KUMAMOTO]
+    panel = build_panel(prices)
     os.makedirs(config.ANALYSIS_DIR, exist_ok=True)
     os.makedirs(config.FIGURES_DIR, exist_ok=True)
     panel.to_csv(PANEL_PATH, index=False, encoding="utf-8-sig")
@@ -378,8 +364,7 @@ def run() -> dict:
     plot_event_study({"Both surveys": es, "July survey (L02) only": es_l02,
                       "Both surveys, excluding Kumamoto City": es_outside_city}, TREATMENT_RADIUS_KM)
     rings = ring_estimates(panel)
-    cumulative = pd.concat([cumulative_change("L01", l01_frames), cumulative_change("L02", l02_frames)],
-                           ignore_index=True)
+    cumulative = cumulative_change(prices)
     cumulative.to_csv(CUMULATIVE_PATH, index=False, encoding="utf-8-sig")
     plot_map(cumulative, TREATMENT_RADIUS_KM)
 
