@@ -12,7 +12,7 @@ import os
 import joblib
 import pandas as pd
 
-from src import config, evaluate, fab_impact, features, load_data, train
+from src import config, evaluate, fab_impact, fab_inference, features, load_data, train
 from tests.conftest import requires_raw_data
 
 
@@ -62,5 +62,9 @@ def test_pipeline_end_to_end():
     for spec in results["event_studies"].values():
         assert fab_impact.REFERENCE_YEAR in [row["year"] for row in spec["coefficients"]]
         assert 0 <= spec["pretrend"]["p_value"] <= 1
-    for path in (fab_impact.BANDS_FIGURE, fab_impact.EVENT_STUDY_FIGURE, fab_impact.MAP_FIGURE):
+    for test in results["inference"]["placebo"]:
+        assert test["n_placebos"] >= 100 and 0 < test["p_value"] <= 1
+    assert results["inference"]["municipality_clustered"]["primary"]["n_treated_clusters"] > 0
+    for path in (fab_impact.BANDS_FIGURE, fab_impact.EVENT_STUDY_FIGURE, fab_impact.MAP_FIGURE,
+                 fab_inference.PLACEBO_FIGURE):
         assert os.path.isfile(path)

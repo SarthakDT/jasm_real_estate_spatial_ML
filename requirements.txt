@@ -17,8 +17,7 @@ pyarrow==24.0.0    # geoparquet I/O
 # Spatial statistics (Moran's I) and the difference-in-differences regressions
 esda==2.9.0
 libpysal==4.14.1
-pyfixest==0.60.0       # fixed-effects regressions, wild-cluster bootstrap
-wildboottest==0.3.2
+pyfixest==0.60.0       # fixed-effects regressions
 statsmodels==0.14.6    # reference regression in the tests
 
 # Dev / testing

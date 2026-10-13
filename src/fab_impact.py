@@ -502,6 +502,8 @@ def run() -> dict:
     rings = {key: {"label": label, "rings": ring_estimates(panel, **kw).to_dict(orient="records")}
              for key, label, kw in RING_SPECS}
     event_studies = {key: {"label": label, **event_study(panel, **kw)} for key, label, kw in EVENT_STUDY_SPECS}
+    from src import fab_inference  # imports this module, so imported here rather than at the top
+    inference = fab_inference.run(panel, summary)
     plot_event_study({event_studies[k]["label"]: event_studies[k]["coefficients"]
                       for k in ("primary", "primary_l01", "kumamoto")}, TREATMENT_RADIUS_KM)
 
@@ -527,6 +529,7 @@ def run() -> dict:
         "headline_range": {"low": min(headline), "high": max(headline), "specs": list(HEADLINE_SPECS)},
         "rings": rings,
         "event_studies": event_studies,
+        "inference": inference,
     }
     with open(DID_RESULTS_PATH, "w", encoding="utf-8") as fh:
         json.dump(results, fh, indent=2, default=lambda o: o.item())  # numpy scalars
@@ -541,6 +544,17 @@ def run() -> dict:
         print(f"    {r['label']:<82} {r['estimate_pp']:+5.2f} pp [{r['ci_low']:+.2f}, {r['ci_high']:+.2f}] "
               f"near={r['n_near_sites']} comparison={r['n_comparison_sites']}")
     print(f"  Headline range: {min(headline):+.2f} to {max(headline):+.2f} pp")
+    print()
+    print("  Spatially robust inference")
+    for key, r in inference["municipality_clustered"].items():
+        print(f"    {summary[key]['label']:<82} municipality-clustered CI [{r['ci_low']:+.2f}, {r['ci_high']:+.2f}] "
+              f"({r['n_treated_clusters']} treated of {r['n_clusters']} clusters)")
+    for t in inference["placebo"]:
+        print(f"    Placebo test within {t['radius_km']} km: real {t['real_estimate_pp']:+.2f} pp, placebo sd "
+              f"{t['placebo_sd']:.2f}, 95th pct {t['placebo_p95']:+.2f}, p = {t['p_value']:.3f} ({t['n_placebos']} sites)")
+    for key, r in inference["residual_morans_i"].items():
+        print(f"    Residual Moran's I, {summary[key]['label']}: mean {r['mean_morans_i']:.2f}, "
+              f"significant in {r['share_significant']:.0%} of survey-years")
     print()
     for key, spec in rings.items():
         print(f"  Rings, {spec['label']}")
