@@ -13,8 +13,10 @@ import joblib
 import pandas as pd
 
 from src import config, evaluate, fab_impact, features, load_data, train
+from tests.conftest import requires_raw_data
 
 
+@requires_raw_data
 def test_pipeline_end_to_end():
     load_data.run()
     stage1 = pd.read_csv(config.STAGE1_PATH, encoding="utf-8-sig")
@@ -39,7 +41,7 @@ def test_pipeline_end_to_end():
     expected = {(split, key) for split in train.SPLITS for key in train.CANDIDATES} - train.SKIPPED
     assert set(zip(comparison["split"], comparison["model_key"])) == expected
     assert comparison["r2"].notna().all()
-    model = joblib.load(config.BEST_MODEL_PATH)
+    model = joblib.load(config.FORECAST_MODEL_PATH)
     assert hasattr(model, "predict")
     preds = pd.read_csv(config.FORECAST_PREDICTIONS_PATH, encoding="utf-8-sig")
     assert set(preds["valuation_year"]) == {y for y in config.YEARS if y > config.FORECAST_TRAIN_MAX_YEAR}

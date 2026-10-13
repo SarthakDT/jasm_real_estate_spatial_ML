@@ -37,7 +37,10 @@ def _require(path: str) -> str:
 
 def _load_flood_zones() -> gpd.GeoDataFrame:
     gdf = gpd.read_file(_require(A31_SHP), encoding="cp932")
-    gdf["flood_risk_class"] = gdf["A31_001"].map(_FLOOD_RANK_MAP).fillna(0).astype(int)
+    unknown = sorted(set(gdf["A31_001"].unique()) - set(_FLOOD_RANK_MAP))
+    if unknown:
+        raise ValueError(f"Unknown A31 flood-depth codes {unknown}; update _FLOOD_RANK_MAP from the NLNI spec.")
+    gdf["flood_risk_class"] = gdf["A31_001"].map(_FLOOD_RANK_MAP).astype(int)
     return geo_utils.project(gdf[["flood_risk_class", "geometry"]])
 
 

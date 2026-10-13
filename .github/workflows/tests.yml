@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_pipeline:
+        description: "Download the MLIT data and run the full pipeline and all tests"
+        type: boolean
+        default: false
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # Without data/raw/ the data-dependent tests are skipped; the unit tests run.
+      - run: pytest -q
+
+  full-pipeline:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/download_data.py
+      - run: python scripts/download_data.py --verify
+      - run: pytest -q
+      - run: python main.py --all

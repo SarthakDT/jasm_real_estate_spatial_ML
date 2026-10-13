@@ -14,6 +14,9 @@ import pytest
 
 from src import config, geo_utils
 from src.data_sources import chika_kouji, land_price_survey, prefectural_survey
+from tests.conftest import requires_raw_data
+
+pytestmark = requires_raw_data
 
 SOURCES = {"L01": chika_kouji, "L02": prefectural_survey}
 FIRST_PUBLISHED_RATE = {"L01": 2022, "L02": 2021}

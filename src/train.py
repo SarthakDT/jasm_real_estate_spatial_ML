@@ -23,10 +23,9 @@ valuation date six months later. Sites valued by both surveys are left out.
 
 Writes data/analysis/model_comparison.csv (one row per split and candidate)
 and the forecast-split predictions of every candidate. The better of RF and
-XGBoost on the forecast split is saved twice (as the plain sklearn/xgboost
-estimator): fitted on 2022-2024 only
-(models/forecast_model.pkl, used by Stage 4 to explain forecast errors) and
-fitted on all rows (models/best_model.pkl).
+XGBoost on the forecast split, fitted on 2022-2024, is saved as the plain
+sklearn/xgboost estimator (models/forecast_model.pkl) for Stage 4 to explain
+the forecast errors.
 """
 
 import math
@@ -202,10 +201,8 @@ def run() -> pd.DataFrame:
     best = max(ML_MODELS, key=lambda k: forecast_r2[k])
     train_idx, test_idx = splits["forecast"][0]
     forecast_model = FeatureModel(best).fit(df.iloc[train_idx], y.iloc[train_idx])
-    final_model = FeatureModel(best).fit(df, y)
     os.makedirs(config.MODEL_DIR, exist_ok=True)
     joblib.dump(forecast_model.estimator_, config.FORECAST_MODEL_PATH)
-    joblib.dump(final_model.estimator_, config.BEST_MODEL_PATH)
     with open(config.BEST_MODEL_NAME_PATH, "w", encoding="utf-8") as fh:
         fh.write(CANDIDATES[best])
 

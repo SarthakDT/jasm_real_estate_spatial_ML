@@ -34,8 +34,10 @@ STAGE1_COLUMNS = [
     "valuation_year", "post_announcement", "latitude", "longitude",
     "past_year_price", "current_year_price", "published_change_pct",
     "land_use", "current_use", "lot_area_m2", "road_width_m",
-    "station_name", "station_distance_m", "zoning", "planning_area", "bcr", "far",
+    "station_name", "station_distance_m", "zoning", "planning_area", "bcr", "far", "site_status",
 ]
+# MLIT site-status codes for a new site replacing an old one at a reused number.
+REPLACED_SITE_STATUSES = ("4", "5")
 
 
 @dataclass(frozen=True)
@@ -202,6 +204,19 @@ def validate(survey: Survey, df: pd.DataFrame) -> pd.DataFrame:
     bad_year = ~df["valuation_year"].between(survey.years[0] + 1, survey.years[-1])
     if bad_year.any():
         errors.append(f"valuation_year out of range: {df.loc[bad_year, 'valuation_year'].unique().tolist()}")
+
+    # Linkage invariants. A replaced site (status 4/5) must never continue an
+    # old history, and every linked record in a year where MLIT publishes a
+    # change rate must carry one, so that the reconciliation covers every
+    # transition rather than only the rows MLIT happened to fill in.
+    replaced = df["site_status"].isin(REPLACED_SITE_STATUSES)
+    if replaced.any():
+        errors.append(f"{replaced.sum()} transition(s) continue a site with a replaced-site status.")
+    rate_years = [lo for (lo, _), cols in survey.schemas.items() if "published_change_pct" in cols]
+    if rate_years:
+        missing_rate = df["published_change_pct"].isna() & df["valuation_year"].ge(min(rate_years))
+        if missing_rate.any():
+            errors.append(f"{missing_rate.sum()} transition(s) in published-rate years have no published rate.")
 
     if errors:
         raise ValueError(f"{survey.code} stage 1 validation failed:\n  • " + "\n  • ".join(errors))

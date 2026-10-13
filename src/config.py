@@ -12,11 +12,16 @@ import os
 # ── Paths ──────────────────────────────────────────────────────────────────
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
-MODEL_DIR = os.path.join(BASE_DIR, "models")
-
 RAW_DIR = os.path.join(DATA_DIR, "raw")
-PROCESSED_DIR = os.path.join(DATA_DIR, "processed")
-ANALYSIS_DIR = os.path.join(DATA_DIR, "analysis")
+REFERENCE_DIR = os.path.join(DATA_DIR, "reference")
+
+# Everything the pipeline writes lives under OUTPUT_ROOT (the repository by
+# default). Tests point it at a temporary folder so they never overwrite the
+# committed figures.
+OUTPUT_ROOT = os.environ.get("JASM_OUTPUT_ROOT", BASE_DIR)
+MODEL_DIR = os.path.join(OUTPUT_ROOT, "models")
+PROCESSED_DIR = os.path.join(OUTPUT_ROOT, "data", "processed")
+ANALYSIS_DIR = os.path.join(OUTPUT_ROOT, "data", "analysis")
 
 CHIKA_KOUJI_RAW_DIR = os.path.join(RAW_DIR, "chika_kouji")
 PREFECTURAL_SURVEY_RAW_DIR = os.path.join(RAW_DIR, "prefectural_survey")
@@ -31,13 +36,12 @@ COMMON_SITES_PATH = os.path.join(PROCESSED_DIR, "common_sites.csv")
 SPATIAL_DIAGNOSTICS_PATH = os.path.join(ANALYSIS_DIR, "spatial_diagnostics.json")
 FORECAST_PREDICTIONS_PATH = os.path.join(ANALYSIS_DIR, "forecast_predictions.csv")
 
-BEST_MODEL_PATH = os.path.join(MODEL_DIR, "best_model.pkl")
 FORECAST_MODEL_PATH = os.path.join(MODEL_DIR, "forecast_model.pkl")
 BEST_MODEL_NAME_PATH = os.path.join(MODEL_DIR, "best_model_name.txt")
 MODEL_COMPARISON_PATH = os.path.join(ANALYSIS_DIR, "model_comparison.csv")
 
 # Figures embedded in the README are committed, unlike other outputs.
-FIGURES_DIR = os.path.join(BASE_DIR, "docs", "figures")
+FIGURES_DIR = os.path.join(OUTPUT_ROOT, "docs", "figures")
 CHART_PATH = os.path.join(FIGURES_DIR, "feature_importance.png")
 
 # ── Coordinate reference systems ─────────────────────────────────────────────
