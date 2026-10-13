@@ -55,11 +55,12 @@ def test_pipeline_end_to_end():
     assert diagnostics["observed_change"]["max_p_value"] < 0.05
 
     results = fab_impact.run()
-    main = results["main"]
-    assert main["ci_low"] <= main["estimate_pp"] <= main["ci_high"]
-    assert main["n_near_plots"] > 0
-    assert {r["survey"] for r in results["by_survey"]} == {"L01", "L02"}
-    years = [row["year"] for row in results["event_study"]]
-    assert fab_impact.REFERENCE_YEAR in years
+    primary = results["summary"]["primary"]
+    assert primary["control"] == "kyushu" and primary["n_comparison_sites"] > 100
+    assert primary["ci_low"] <= primary["estimate_pp"] <= primary["ci_high"]
+    assert results["headline_range"]["low"] <= primary["estimate_pp"] <= results["headline_range"]["high"]
+    for spec in results["event_studies"].values():
+        assert fab_impact.REFERENCE_YEAR in [row["year"] for row in spec["coefficients"]]
+        assert 0 <= spec["pretrend"]["p_value"] <= 1
     for path in (fab_impact.BANDS_FIGURE, fab_impact.EVENT_STUDY_FIGURE, fab_impact.MAP_FIGURE):
         assert os.path.isfile(path)

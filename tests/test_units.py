@@ -92,9 +92,10 @@ def test_baselines():
 
 def synthetic_panel(effect: float = 3.0, dip: float = 0.0, seed: int = 0) -> pd.DataFrame:
     """
-    A panel shaped like the real one: 300 sites, 60 within 10 km, one survey,
-    2014-2026. Near plots get `effect` extra growth from 2022 and, if `dip` is
-    set, run `dip` behind in 2017-2020 (the post-earthquake years).
+    A panel shaped like the real one: 300 sites, 60 Kumamoto plots within 10 km
+    of the fab (and 5 km from the earthquake epicentre), 240 comparison plots,
+    one survey, 2014-2026. Near plots get `effect` extra growth from 2022 and,
+    if `dip` is set, run `dip` behind in 2017-2020 (the post-earthquake years).
     """
     rng = np.random.default_rng(seed)
     rows = []
@@ -108,8 +109,9 @@ def synthetic_panel(effect: float = 3.0, dip: float = 0.0, seed: int = 0) -> pd.
             if near and 2017 <= year <= 2020:
                 y -= dip
             rows.append({"survey": "L01", "plot_id": f"p{i}", "site_id": f"p{i}", "year": year, "pct_change": y,
-                         "distance_to_jasm_km": 5.0 if near else 50.0, "post": year >= 2022,
-                         "survey_year": f"L01_{year}", "municipality": "x"})
+                         "distance_to_jasm_km": 5.0 if near else 50.0, "distance_to_epicentre_km": 5.0 if near else 200.0,
+                         "post": year >= 2022, "quake_period": 2017 <= year <= 2020, "survey_year": f"L01_{year}",
+                         "kumamoto": near, "control_eligible": not near, "muni_code": "x", "municipality": "x"})
     return pd.DataFrame(rows)
 
 
@@ -120,8 +122,23 @@ def test_did_recovers_a_planted_effect():
     assert result["ci_low"] < 3.0 < result["ci_high"]
 
 
+def test_earthquake_dip_inflates_the_all_years_baseline_and_the_adjustment_removes_it():
+    """
+    The audit's finding as a regression test: a temporary pre-period dip near the
+    fab inflates the estimate when every pre-year is the baseline, and the
+    earthquake adjustment or the pre-earthquake baseline recovers the true effect.
+    """
+    from src.fab_impact import did_estimate
+    panel = synthetic_panel(effect=3.0, dip=1.0)
+    inflated = did_estimate(panel, quake_control=False)["estimate_pp"]
+    assert inflated == pytest.approx(3.0 + 1.0 * 4 / 8, abs=0.15)  # 4 of the 8 pre-years are dip years
+    assert did_estimate(panel)["estimate_pp"] == pytest.approx(3.0, abs=0.15)
+    assert did_estimate(panel, baseline="excl_quake")["estimate_pp"] == pytest.approx(3.0, abs=0.15)
+
+
 def test_event_study_recovers_the_planted_path():
     from src.fab_impact import event_study
-    es = event_study(synthetic_panel(effect=3.0)).set_index("year")["estimate_pp"]
+    rows = event_study(synthetic_panel(effect=3.0))["coefficients"]
+    es = pd.DataFrame(rows).set_index("year")["estimate_pp"]
     assert es.loc[2022:].mean() == pytest.approx(3.0, abs=0.2)
     assert es.loc[:2020].abs().max() < 0.3
