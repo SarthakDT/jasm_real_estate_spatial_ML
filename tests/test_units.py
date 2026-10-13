@@ -88,3 +88,40 @@ def test_baselines():
     assert TrainingMean().fit(df, y).predict(df).tolist() == [5.0, 5.0, 5.0]
     unseen = pd.DataFrame({"municipality": ["a", "c"], "valuation_year": [2022, 2022]})
     assert GroupMean(["municipality", "valuation_year"]).fit(df, y).predict(unseen).tolist() == [3.0, 5.0]
+
+
+def synthetic_panel(effect: float = 3.0, dip: float = 0.0, seed: int = 0) -> pd.DataFrame:
+    """
+    A panel shaped like the real one: 300 sites, 60 within 10 km, one survey,
+    2014-2026. Near plots get `effect` extra growth from 2022 and, if `dip` is
+    set, run `dip` behind in 2017-2020 (the post-earthquake years).
+    """
+    rng = np.random.default_rng(seed)
+    rows = []
+    for i in range(300):
+        near = i < 60
+        trend = rng.normal(0, 1)
+        for year in range(2014, 2027):
+            y = trend + 0.3 * (year - 2014) + rng.normal(0, 0.5)
+            if near and year >= 2022:
+                y += effect
+            if near and 2017 <= year <= 2020:
+                y -= dip
+            rows.append({"survey": "L01", "plot_id": f"p{i}", "site_id": f"p{i}", "year": year, "pct_change": y,
+                         "distance_to_jasm_km": 5.0 if near else 50.0, "post": year >= 2022,
+                         "survey_year": f"L01_{year}", "municipality": "x"})
+    return pd.DataFrame(rows)
+
+
+def test_did_recovers_a_planted_effect():
+    from src.fab_impact import did_estimate
+    result = did_estimate(synthetic_panel(effect=3.0))
+    assert result["estimate_pp"] == pytest.approx(3.0, abs=0.15)
+    assert result["ci_low"] < 3.0 < result["ci_high"]
+
+
+def test_event_study_recovers_the_planted_path():
+    from src.fab_impact import event_study
+    es = event_study(synthetic_panel(effect=3.0)).set_index("year")["estimate_pp"]
+    assert es.loc[2022:].mean() == pytest.approx(3.0, abs=0.2)
+    assert es.loc[:2020].abs().max() < 0.3

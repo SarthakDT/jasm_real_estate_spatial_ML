@@ -32,7 +32,7 @@ import os
 
 import numpy as np
 import pandas as pd
-import statsmodels.formula.api as smf
+import pyfixest as pf
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.lines import Line2D
 
@@ -101,22 +101,25 @@ def distance_band_table(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 # ── Regressions ───────────────────────────────────────────────────────────────
-def _fit(formula: str, data: pd.DataFrame):
+# Standard errors count every fixed-effect level as a parameter (the more
+# conservative choice; it matches the earlier dummy-variable estimates to 0.1%).
+SSC = pf.ssc(adj=True, fixef_k="full", cluster_adj=True)
+
+
+def _fit(terms: list[str], data: pd.DataFrame, vcov: dict | str | None = None):
     """
-    OLS with plot and survey-by-year fixed effects, errors clustered by site.
-    Year dummies are built per survey, dropping each survey's first year, so
-    they are not collinear with the plot dummies when both surveys are pooled.
+    OLS of the annual % change on `terms` with plot and survey-by-year fixed
+    effects absorbed (pyfixest), errors clustered by site unless `vcov` says
+    otherwise.
     """
-    data = data.copy()
-    year_terms = []
-    for survey, grp in data.groupby("survey"):
-        for year in sorted(grp["year"].unique())[1:]:
-            col = f"sy_{survey}_{year}"
-            data[col] = ((data["survey"] == survey) & (data["year"] == year)).astype(int)
-            year_terms.append(col)
-    return smf.ols(f"{formula} + C(plot_id) + {' + '.join(year_terms)}", data=data).fit(
-        cov_type="cluster", cov_kwds={"groups": pd.factorize(data["site_id"])[0]}
-    )
+    return pf.feols(f"pct_change ~ {' + '.join(terms)} | plot_id + survey_year", data=data,
+                    vcov=vcov or {"CRV1": "site_id"}, ssc=SSC)
+
+
+def _coef(fit, name: str) -> dict:
+    ci = fit.confint()
+    return {"estimate_pp": float(fit.coef()[name]), "ci_low": float(ci.loc[name].iloc[0]),
+            "ci_high": float(ci.loc[name].iloc[1]), "p_value": float(fit.pvalue()[name])}
 
 
 def _subset(panel: pd.DataFrame, survey: str | None = None, first_year: int | None = None,
@@ -140,19 +143,15 @@ def did_estimate(panel: pd.DataFrame, radius_km: float = TREATMENT_RADIUS_KM, su
     d = _subset(panel, survey, first_year, exclude_kumamoto_city, drop_years)
     d["near"] = d["distance_to_jasm_km"] <= radius_km
     d["near_post"] = (d["near"] & d["post"]).astype(int)
-    fit = _fit("pct_change ~ near_post", d)
-    low, high = fit.conf_int().loc["near_post"]
+    fit = _fit(["near_post"], d)
     return {
         "label": label,
         "survey": survey or "both",
         "radius_km": radius_km,
         "years": f"{int(d['year'].min())}-{int(d['year'].max())}",
         "excludes_kumamoto_city": exclude_kumamoto_city,
-        "estimate_pp": float(fit.params["near_post"]),
-        "ci_low": float(low),
-        "ci_high": float(high),
-        "p_value": float(fit.pvalues["near_post"]),
-        "n_obs": int(fit.nobs),
+        **_coef(fit, "near_post"),
+        "n_obs": int(fit._N),
         "n_plots": int(d["plot_id"].nunique()),
         "n_sites": int(d["site_id"].nunique()),
         "n_near_plots": int(d.loc[d["near"], "plot_id"].nunique()),
@@ -167,10 +166,8 @@ def event_study(panel: pd.DataFrame, radius_km: float = TREATMENT_RADIUS_KM) -> 
     years = [y for y in sorted(d["year"].unique()) if y != REFERENCE_YEAR]
     for y in years:
         d[f"near_{y}"] = (near & (d["year"] == y)).astype(int)
-    fit = _fit("pct_change ~ " + " + ".join(f"near_{y}" for y in years), d)
-    ci = fit.conf_int()
-    rows = [{"year": y, "estimate_pp": fit.params[f"near_{y}"], "ci_low": ci.loc[f"near_{y}", 0],
-             "ci_high": ci.loc[f"near_{y}", 1], "p_value": fit.pvalues[f"near_{y}"]} for y in years]
+    fit = _fit([f"near_{y}" for y in years], d)
+    rows = [{"year": y, **_coef(fit, f"near_{y}")} for y in years]
     rows.append({"year": REFERENCE_YEAR, "estimate_pp": 0.0, "ci_low": 0.0, "ci_high": 0.0, "p_value": np.nan})
     return pd.DataFrame(rows).sort_values("year").reset_index(drop=True)
 
@@ -187,13 +184,11 @@ def ring_estimates(panel: pd.DataFrame, rings=RINGS_KM) -> pd.DataFrame:
         in_ring = d["distance_to_jasm_km"].between(lo, hi, inclusive="left")
         d[name] = (in_ring & d["post"]).astype(int)
         names.append(name)
-    fit = _fit("pct_change ~ " + " + ".join(names), d)
-    ci = fit.conf_int()
+    fit = _fit(names, d)
     rows = []
     for (lo, hi), name in zip(rings, names):
         in_ring = d["distance_to_jasm_km"].between(lo, hi, inclusive="left")
-        rows.append({"ring": f"{lo}–{hi} km", "estimate_pp": fit.params[name], "ci_low": ci.loc[name, 0],
-                     "ci_high": ci.loc[name, 1], "p_value": fit.pvalues[name],
+        rows.append({"ring": f"{lo}–{hi} km", **_coef(fit, name),
                      "n_plots": d.loc[in_ring, "plot_id"].nunique(), "n_sites": d.loc[in_ring, "site_id"].nunique()})
     return pd.DataFrame(rows)
 
