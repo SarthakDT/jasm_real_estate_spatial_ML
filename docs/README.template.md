@@ -135,7 +135,7 @@ Location helps the model, but the model still trails persistence. Permutation im
 ## Data and validation
 
 - **Sources** (all published under the Japan Public Data License 1.0):
-  - **January survey (L01):** MLIT Chika-Kouji, 2019–2026 releases. The price history in the 2021 release extends the Kumamoto pre-announcement period back to 2013.
+  - **January survey (L01):** MLIT Chika-Kouji, 2019–2026 releases. The price history in the 2021 release extends the pre-announcement period back to 2013, in every prefecture.
   - **July survey (L02):** the prefectural survey, 2015–2026 releases. MLIT publishes no 2014 file, and 2015–2017 are shapefiles only. Forest plots are excluded.
   - **Coverage:** both surveys for Kumamoto and the six other Kyushu prefectures (Fukuoka, Saga, Nagasaki, Oita, Miyazaki, Kagoshima).
   - **NLNI layers:** flood and landslide hazard zones, and administrative boundaries.

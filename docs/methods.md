@@ -12,7 +12,7 @@ How the numbers in the README are produced, and the choices behind them. Results
 | Price, published year-on-year change rate | target and validation |
 | Lot area, road width, nearest-station distance, floor-area and building-coverage ratios | model features |
 | Land-use category (用途区分), zoning (用途地域), planning area (都市計画区域) | model features (ordinal codes); comparison-group definition |
-| Price history and "selected year" flags | Kumamoto's pre-2019 baseline for the fab-impact analysis |
+| Price history and "selected year" flags | the pre-2019 baseline for the fab-impact analysis, in every prefecture |
 
 **MLIT prefectural land price survey (都道府県地価調査, L02), 2015–2026 releases.** Valued July 1 by each prefecture. Notes on the files:
 
@@ -46,7 +46,7 @@ The July survey is linked the same way; its plot ids are prefixed `L02:`.
 
 **Validation.** Every computed annual change is compared with MLIT's published change rate, using MLIT's rounding (one decimal place, halves away from zero). Stage 1 stops if any rate fails to match, in any prefecture or survey, or if a linked record in a year with published rates has no rate. For the July survey this check also verifies the column mapping. MLIT's L01 price history agrees with the yearly files wherever the two overlap. The checks are in `src/data_sources/land_price_survey.py` and `tests/test_mlit_consistency.py`.
 
-**One source of truth.** Stage 1 writes `data/processed/plot_prices.parquet`: one row per survey, prefecture, plot and year, with price, attributes, coordinates and site id. Kumamoto's L01 history for 2013–2018 is included. Stage 5 reads only this table.
+**One source of truth.** Stage 1 writes `data/processed/plot_prices.parquet`: one row per survey, prefecture, plot and year, with price, attributes, coordinates and site id. The L01 price history for 2013–2018 is included for every prefecture. Stage 5 reads only this table.
 
 ## Sites valued by both surveys
 
@@ -67,7 +67,7 @@ Phase 2 (a second fab) was announced in February 2024. The first valuations afte
 
 **Panel.** Annual % price change per plot, both surveys:
 
-- **January survey:** 2014–2026 for Kumamoto (history from the 2021 release before 2019), 2020–2026 elsewhere.
+- **January survey:** 2014–2026 in every prefecture. Changes up to 2019 use the price history in the 2021 release, kept only for years in which the site was a benchmark.
 - **July survey:** 2016–2026 everywhere (2015 is the first base year).
 
 Distances are straight-line distances in JGD2011 / Japan Plane Rectangular CS II (EPSG:6670), from each plot's latest location.
@@ -95,7 +95,7 @@ Distances are straight-line distances in JGD2011 / Japan Plane Rectangular CS II
   Kumamoto plots beyond the treated distance are dropped, so spillovers and Kumamoto's own trends cannot leak into the comparison. The price window keeps the comparison to land of a similar price level: neither city centres nor remote rural land.
 - **Rest of Kumamoto (original design):** Kumamoto plots beyond 10 km (beyond 30 km in the ring regressions).
 
-**Earthquake adjustment.** The April 2016 Kumamoto earthquakes (mainshock epicentre 32.7906°N, 130.7543°E, per JMA; 11 km from the fab) depressed nearby prices for several years. Plots within 0–10 km and 10–20 km of the epicentre get their own indicator in the post-earthquake valuations: January 2017–2020 and July 2016–2020. That way the dip is not read as a pre-existing difference between near and far plots. One variant drops Mashiki and Nishihara, the two municipalities that recorded seismic intensity 7.
+**Earthquake adjustment.** The April 2016 Kumamoto earthquakes (mainshock epicentre 32.7906°N, 130.7543°E, per USGS event us20005iis; 11 km from the fab) depressed nearby prices for several years. Plots within 0–10 km and 10–20 km of the epicentre get their own indicator in the post-earthquake valuations: January 2017–2020 and July 2016–2020. That way the dip is not read as a pre-existing difference between near and far plots. One variant drops Mashiki and Nishihara, the two municipalities that recorded seismic intensity 7.
 
 **Baselines.** β compares post-announcement growth with growth in the baseline years:
 
