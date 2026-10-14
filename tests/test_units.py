@@ -7,10 +7,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src import config
+from src import config, train
 from src.data_sources import chika_kouji, land_price_survey as lps
 from src.features import _add_target_and_lag
-from src.models.baselines import GroupMean, Persistence, TrainingMean
+from src.models.baselines import DampedPersistence, GroupMean, Persistence, SameYearNeighbours, TrainingMean
 
 
 def _year(year: int, records: list[tuple]) -> pd.DataFrame:
@@ -88,6 +88,29 @@ def test_baselines():
     assert TrainingMean().fit(df, y).predict(df).tolist() == [5.0, 5.0, 5.0]
     unseen = pd.DataFrame({"municipality": ["a", "c"], "valuation_year": [2022, 2022]})
     assert GroupMean(["municipality", "valuation_year"]).fit(df, y).predict(unseen).tolist() == [3.0, 5.0]
+    damped = DampedPersistence().fit(df, pd.Series([1.0, 3.0, 5.0]))   # y = 2 * lag - 1
+    assert np.allclose(damped.predict(df), [1.0, 3.0, 5.0])
+
+
+def test_same_year_neighbours_uses_only_that_year():
+    train_rows = pd.DataFrame({"latitude": [32.80, 32.80, 33.50], "longitude": [130.70, 130.71, 130.70],
+                               "valuation_year": [2022, 2022, 2023]})
+    model = SameYearNeighbours(k=2).fit(train_rows, pd.Series([1.0, 3.0, 50.0]))
+    test_rows = pd.DataFrame({"latitude": [32.81, 32.81], "longitude": [130.70, 130.70],
+                              "valuation_year": [2022, 2024]})
+    pred = model.predict(test_rows)
+    assert pred[0] == 2.0 and np.isnan(pred[1])   # 2023's far plot is never used; 2024 has no training rows
+
+
+def test_mae_difference_interval():
+    y = np.zeros(200)
+    reference = np.ones(200)
+    groups = np.repeat(np.arange(50), 4)
+    out = train.mae_difference(y, np.full(200, 0.5), reference, groups)
+    assert out["mae_vs_persistence"] == -0.5 and out["mae_vs_persistence_lo"] == out["mae_vs_persistence_hi"] == -0.5
+    noisy = np.random.default_rng(0).normal(0, 1, 200)
+    out = train.mae_difference(y, noisy, reference, groups)
+    assert out["mae_vs_persistence_lo"] < out["mae_vs_persistence"] < out["mae_vs_persistence_hi"]
 
 
 def synthetic_panel(effect: float = 3.0, dip: float = 0.0, seed: int = 0) -> pd.DataFrame:

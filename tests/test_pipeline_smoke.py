@@ -41,6 +41,11 @@ def test_pipeline_end_to_end():
     expected = {(split, key) for split in train.SPLITS for key in train.CANDIDATES} - train.SKIPPED
     assert set(zip(comparison["split"], comparison["model_key"])) == expected
     assert comparison["r2"].notna().all()
+    assert (comparison["mae_vs_persistence_lo"] <= comparison["mae_vs_persistence_hi"]).all()
+    backtest = pd.read_csv(config.BACKTEST_PATH)
+    assert set(backtest["survey"]) == {"L01", "L02"}
+    assert backtest.loc[backtest["scope"] == "origin", "target_year"].max() == config.YEARS[-1]
+    assert os.path.isfile(config.BACKTEST_FIGURE)
     model = joblib.load(config.FORECAST_MODEL_PATH)
     assert hasattr(model, "predict")
     preds = pd.read_csv(config.FORECAST_PREDICTIONS_PATH, encoding="utf-8-sig")
@@ -48,6 +53,9 @@ def test_pipeline_end_to_end():
 
     evaluate.run()
     assert os.path.isfile(config.CHART_PATH)
+    importance = pd.read_csv(config.PERMUTATION_IMPORTANCE_PATH)
+    assert evaluate.LOCATION_GROUP in set(importance["feature"])
+    assert len(pd.read_csv(config.LOCATION_ABLATION_PATH)) == 3
     diagnostics = json.load(open(config.SPATIAL_DIAGNOSTICS_PATH, encoding="utf-8"))
     # Observed changes must be spatially autocorrelated: that is why the
     # comparison includes a spatial-block split.

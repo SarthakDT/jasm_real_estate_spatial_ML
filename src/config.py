@@ -42,10 +42,14 @@ FORECAST_PREDICTIONS_PATH = os.path.join(ANALYSIS_DIR, "forecast_predictions.csv
 FORECAST_MODEL_PATH = os.path.join(MODEL_DIR, "forecast_model.pkl")
 BEST_MODEL_NAME_PATH = os.path.join(MODEL_DIR, "best_model_name.txt")
 MODEL_COMPARISON_PATH = os.path.join(ANALYSIS_DIR, "model_comparison.csv")
+BACKTEST_PATH = os.path.join(ANALYSIS_DIR, "backtest.csv")
+PERMUTATION_IMPORTANCE_PATH = os.path.join(ANALYSIS_DIR, "permutation_importance.csv")
+LOCATION_ABLATION_PATH = os.path.join(ANALYSIS_DIR, "location_ablation.csv")
 
 # Figures embedded in the README are committed, unlike other outputs.
 FIGURES_DIR = os.path.join(OUTPUT_ROOT, "docs", "figures")
 CHART_PATH = os.path.join(FIGURES_DIR, "feature_importance.png")
+BACKTEST_FIGURE = os.path.join(FIGURES_DIR, "backtest.png")
 
 # ── Coordinate reference systems ─────────────────────────────────────────────
 WGS84 = "EPSG:4326"
@@ -262,7 +266,6 @@ FEATURE_COLS = [
     "latitude",
     "longitude",
     "past_year_price",
-    "valuation_year",
     "lot_area_m2",
     "station_distance_m",
     "road_width_m",
@@ -273,6 +276,9 @@ FEATURE_COLS = [
     "flood_risk_class",
     "in_landslide_zone",
 ]
+# Location features: a model without them shows how much it relies on where a
+# plot is, which in this period largely means "near the fab".
+LOCATION_COLS = ["distance_to_jasm_km", "latitude", "longitude"]
 TARGET_COL = "target_price_pct_change"
 
 RF_PARAMS = dict(n_estimators=300, max_depth=7, min_samples_split=5, random_state=42, n_jobs=-1)

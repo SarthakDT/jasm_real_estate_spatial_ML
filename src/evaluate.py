@@ -7,19 +7,30 @@ and 2026) to explain where the selected model goes wrong:
   - error by municipality and by year, next to the persistence baseline
   - permutation importance on the forecast years (how much R² drops when a
     feature is shuffled), which unlike impurity importance is measured on
-    data the model did not train on
+    data the model did not train on. Distance to the fab, latitude and
+    longitude carry overlapping information, so shuffling one alone
+    understates them; they are shuffled together as one "location" group.
+  - a location ablation: the same model refitted without the location group,
+    scored on the same forecast years
   - Moran's I of the forecast residuals, to see whether errors cluster in space
+
+Permutation importance describes what this model uses, not what drives land
+prices, and a feature with negative importance made the forecasts worse.
 """
 
 import os
 
 import joblib
+import numpy as np
 import pandas as pd
-from sklearn.inspection import permutation_importance
+from sklearn.metrics import mean_absolute_error, r2_score
 
-from src import config, plot_style, spatial_diagnostics
+from src import config, plot_style, spatial_diagnostics, train
 from src.logging_utils import get_logger
 from src.train import load_model_rows
+
+N_REPEATS = 20
+LOCATION_GROUP = "Location (distance to fab, latitude, longitude)"
 
 log = get_logger(__name__)
 
@@ -27,10 +38,7 @@ log = get_logger(__name__)
 FEATURE_LABELS = {
     "prev_year_pct_change": "Last year's % change",
     "distance_to_jasm_km": "Distance to fab (km)",
-    "latitude": "Latitude",
-    "longitude": "Longitude",
     "past_year_price": "Last year's price (¥/m²)",
-    "valuation_year": "Valuation year",
     "lot_area_m2": "Lot area (m²)",
     "station_distance_m": "Distance to station (m)",
     "road_width_m": "Front road width (m)",
@@ -64,15 +72,48 @@ def _error_tables(preds: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return by_muni.sort_values("model_abs_error", ascending=False), by_year
 
 
+def grouped_permutation_importance(model, X: pd.DataFrame, y: pd.Series, groups: dict[str, list[str]],
+                                   seed: int = config.RANDOM_STATE) -> pd.DataFrame:
+    """Drop in R² when each group's columns are shuffled together (one row permutation per repeat)."""
+    rng = np.random.default_rng(seed)
+    base = r2_score(y, model.predict(X))
+    rows = {}
+    for name, cols in groups.items():
+        drops = []
+        for _ in range(N_REPEATS):
+            shuffled = X.copy()
+            shuffled[cols] = X[cols].to_numpy()[rng.permutation(len(X))]
+            drops.append(base - r2_score(y, model.predict(shuffled)))
+        rows[name] = {"mean": np.mean(drops), "std": np.std(drops)}
+    return pd.DataFrame.from_dict(rows, orient="index")
+
+
+def location_ablation(model_name: str) -> pd.DataFrame:
+    """Forecast-split scores of the chosen model with and without the location features."""
+    df = load_model_rows()
+    fit_rows = df[df["valuation_year"] <= config.FORECAST_TRAIN_MAX_YEAR]
+    test = df[df["valuation_year"] > config.FORECAST_TRAIN_MAX_YEAR]
+    kind = {name: key for key, name in train.CANDIDATES.items()}[model_name]
+    rows = []
+    for label, features in (("all features", config.FEATURE_COLS), ("without location", train.LOCATION_FREE_COLS)):
+        pred = train.FeatureModel(kind, features).fit(fit_rows, fit_rows[config.TARGET_COL]).predict(test)
+        rows.append({"model": model_name, "features": label, "r2": r2_score(test[config.TARGET_COL], pred),
+                     "mae": mean_absolute_error(test[config.TARGET_COL], pred)})
+    persistence = test["prev_year_pct_change"]
+    rows.append({"model": train.CANDIDATES["persistence"], "features": "-",
+                 "r2": r2_score(test[config.TARGET_COL], persistence),
+                 "mae": mean_absolute_error(test[config.TARGET_COL], persistence)})
+    return pd.DataFrame(rows)
+
+
 def _plot_permutation_importance(model, model_name: str) -> pd.Series:
     df = load_model_rows()
     test = df[df["valuation_year"] > config.FORECAST_TRAIN_MAX_YEAR]
-    result = permutation_importance(
-        model, test[config.FEATURE_COLS], test[config.TARGET_COL],
-        n_repeats=20, random_state=config.RANDOM_STATE, scoring="r2",
-    )
-    imp = pd.DataFrame({"mean": result.importances_mean, "std": result.importances_std},
-                       index=[FEATURE_LABELS.get(c, c) for c in config.FEATURE_COLS]).sort_values("mean")
+    groups = {FEATURE_LABELS.get(c, c): [c] for c in train.LOCATION_FREE_COLS}
+    groups[LOCATION_GROUP] = config.LOCATION_COLS
+    imp = grouped_permutation_importance(model, test[config.FEATURE_COLS], test[config.TARGET_COL], groups)
+    imp = imp.sort_values("mean")
+    imp.rename_axis("feature").sort_values("mean", ascending=False).to_csv(config.PERMUTATION_IMPORTANCE_PATH)
 
     fig, ax = plot_style.figure(8, 5.5)
     ax.barh(imp.index, imp["mean"], xerr=imp["std"], color=plot_style.SERIES, height=0.6,
@@ -83,7 +124,7 @@ def _plot_permutation_importance(model, model_name: str) -> pd.Series:
     ax.set_xlabel("Drop in forecast R² when the feature is shuffled")
     plot_style.title(ax, f"What drives the {model_name} forecast",
                      f"Permutation importance on the {test['valuation_year'].min()}–{test['valuation_year'].max()} "
-                     "forecasts, ±1 sd over 20 shuffles")
+                     f"forecasts, ±1 sd over {N_REPEATS} shuffles; location features shuffled together")
     os.makedirs(config.FIGURES_DIR, exist_ok=True)
     plot_style.save(fig, config.CHART_PATH)
     return imp["mean"].sort_values(ascending=False)
@@ -96,7 +137,9 @@ def run() -> pd.DataFrame:
 
     by_muni, by_year = _error_tables(preds)
     importance = _plot_permutation_importance(model, model_name)
-    log.info("Wrote %s.", config.CHART_PATH)
+    ablation = location_ablation(model_name)
+    ablation.to_csv(config.LOCATION_ABLATION_PATH, index=False)
+    log.info("Wrote %s, %s and %s.", config.CHART_PATH, config.PERMUTATION_IMPORTANCE_PATH, config.LOCATION_ABLATION_PATH)
 
     diagnostics = spatial_diagnostics.run(residual_df=preds)
 
@@ -111,6 +154,9 @@ def run() -> pd.DataFrame:
     print()
     print("  Permutation importance (drop in R²)")
     print(importance.round(3).to_string())
+    print()
+    print("  Location ablation on the forecast years")
+    print(ablation.round(3).to_string(index=False))
     print()
     obs, res = diagnostics["observed_change"], diagnostics["forecast_residuals"]
     print(f"  Moran's I, observed change (mean over years): {obs['mean_morans_i']:.3f}")
