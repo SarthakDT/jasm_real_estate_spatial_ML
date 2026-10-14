@@ -122,7 +122,7 @@ def _plot_permutation_importance(model, model_name: str) -> pd.Series:
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", color=plot_style.GRID, linewidth=0.8)
     ax.set_xlabel("Drop in forecast R² when the feature is shuffled")
-    plot_style.title(ax, f"What drives the {model_name} forecast",
+    plot_style.title(ax, f"What the {model_name} forecast relies on",
                      f"Permutation importance on the {test['valuation_year'].min()}–{test['valuation_year'].max()} "
                      f"forecasts, ±1 sd over {N_REPEATS} shuffles; location features shuffled together")
     os.makedirs(config.FIGURES_DIR, exist_ok=True)

@@ -38,3 +38,5 @@ jobs:
       - run: python scripts/download_data.py --verify
       - run: pytest -q
       - run: python main.py --all
+      # Fails if README numbers no longer match the outputs (or a claim no longer holds).
+      - run: python scripts/render_docs.py --check
