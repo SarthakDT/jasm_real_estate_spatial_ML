@@ -12,7 +12,7 @@ import os
 
 from src import config
 
-REFERENCE_CSV = os.path.join(config.DATA_DIR, "reference", "kumamoto_muni_codes.csv")
+REFERENCE_CSV = os.path.join(config.REFERENCE_DIR, "kumamoto_muni_codes.csv")
 
 
 def _load_reference() -> dict[str, str]:

@@ -1,18 +1,26 @@
 """
 Stage 3 — Model training and comparison
 
-Compares Random Forest and XGBoost against three naive baselines on
+Compares Random Forest and XGBoost against naive baselines on
 post-announcement valuations (2022-2026) that have a previous-year change.
-Each candidate is scored on the same evaluation splits:
+A Random Forest without location features (distance to the fab, latitude,
+longitude) shows how much the models lean on where a plot is. Each candidate
+is scored on the same evaluation splits:
 
   unseen_plots   5-fold CV grouped by plot: predict plots never seen in training
   unseen_areas   8 KMeans spatial blocks, one held out per fold: predict whole
                  areas never seen in training
   forecast       train on 2022-2024, predict 2025 and 2026 (each one year ahead
                  of the latest change the model is given)
-  random_rows    plain 5-fold CV over rows. Reported for reference only: each
-                 plot appears once per year, so a random split puts the same
-                 plot's other years in training and flatters every model.
+  random_rows    plain 5-fold CV over rows. Reported for reference only: the
+                 same plot's other years sit in training, so it does not test
+                 how well a model generalises to new plots.
+
+In the same-year splits (unseen plots, unseen areas, the July same-year test)
+the models learn from other plots' changes in the very year they predict.
+Persistence cannot see those, so the nearest-plots baseline (the mean
+same-year change of the five nearest training plots) is there to show how much
+of a model's edge is that information rather than the model.
 
 Two external tests then score models trained on the January survey (L01) on
 the July survey's plots (L02): different plots, different appraisers and a
@@ -21,12 +29,16 @@ valuation date six months later. Sites valued by both surveys are left out.
   external_l02           train on L01 2022-2026, test on L02 2022-2026
   external_l02_forecast  train on L01 2022-2024, test on L02 2025-2026
 
-Writes data/analysis/model_comparison.csv (one row per split and candidate)
-and the forecast-split predictions of every candidate. The better of RF and
-XGBoost on the forecast split is saved twice (as the plain sklearn/xgboost
-estimator): fitted on 2022-2024 only
-(models/forecast_model.pkl, used by Stage 4 to explain forecast errors) and
-fitted on all rows (models/best_model.pkl).
+Writes data/analysis/model_comparison.csv (one row per split and candidate,
+with each candidate's MAE minus persistence's and a 95% interval for that
+difference from resampling sites) and the forecast-split predictions of every
+candidate. The better of RF and
+XGBoost on the forecast split, fitted on 2022-2024, is saved as the plain
+sklearn/xgboost estimator (models/forecast_model.pkl) for Stage 4 to explain
+the forecast errors.
+
+The rolling-origin backtest (src/backtest.py) then repeats the forecast test
+from every origin year in both surveys.
 """
 
 import math
@@ -57,27 +69,40 @@ SPLITS = {
     "external_l02": "July survey plots, same years (trained on January survey)",
     "external_l02_forecast": "July survey plots, 2025-26 (trained on January survey to 2024)",
 }
-# Same-year municipality means do not exist yet when forecasting.
-SKIPPED = {("forecast", "muni_year_mean"), ("external_l02_forecast", "muni_year_mean")}
+# Same-year baselines do not exist yet when forecasting.
+SKIPPED = {(split, key) for split in ("forecast", "external_l02_forecast")
+           for key in ("muni_year_mean", "same_year_neighbours")}
 
 CANDIDATES = {
     "persistence": "Persistence (last year's change)",
+    "damped_persistence": "Damped persistence (fitted AR(1))",
+    "same_year_neighbours": "Nearest plots' same-year change",
     "muni_year_mean": "Municipality-year mean",
     "training_mean": "Training mean",
     "random_forest": "Random Forest",
+    "random_forest_no_location": "Random Forest without location",
     "xgboost": "XGBoost",
 }
-ML_MODELS = ("random_forest", "xgboost")
+LOCATION_FREE_COLS = [c for c in config.FEATURE_COLS if c not in config.LOCATION_COLS]
+ML_MODELS = {
+    "random_forest": ("random_forest", config.FEATURE_COLS),
+    "random_forest_no_location": ("random_forest", LOCATION_FREE_COLS),
+    "xgboost": ("xgboost", config.FEATURE_COLS),
+}
+# The forecast model Stage 4 explains is chosen among the full-feature models.
+SELECTABLE = ("random_forest", "xgboost")
+N_BOOTSTRAP = 1000
 
 
 class FeatureModel:
     """Adapts an sklearn regressor to the fit(df, y) / predict(df) interface of the baselines."""
 
-    def __init__(self, kind: str):
+    def __init__(self, kind: str, features: list[str] = config.FEATURE_COLS):
         self.kind = kind
+        self.features = features
 
     def fit(self, df: pd.DataFrame, y: pd.Series) -> "FeatureModel":
-        X = df[config.FEATURE_COLS]
+        X = df[self.features]
         if self.kind == "xgboost":
             self.estimator_, self.params_ = gbm.build_and_tune(X, y, groups=df["plot_id"])
         else:
@@ -86,13 +111,36 @@ class FeatureModel:
         return self
 
     def predict(self, df: pd.DataFrame) -> np.ndarray:
-        return self.estimator_.predict(df[config.FEATURE_COLS])
+        return self.estimator_.predict(df[self.features])
 
 
 def _make_candidate(key: str):
     if key in ML_MODELS:
-        return FeatureModel(key)
+        return FeatureModel(*ML_MODELS[key])
     return baselines.build_baselines()[CANDIDATES[key]]
+
+
+def mae_difference(y, pred, reference, groups, seed: int = config.RANDOM_STATE) -> dict:
+    """
+    MAE of `pred` minus MAE of `reference` (negative = better), with a 95%
+    interval from resampling groups (sites) with replacement, so a site's
+    several years stay together.
+    """
+    diff = np.abs(np.asarray(y) - pred) - np.abs(np.asarray(y) - reference)
+    by_group = pd.DataFrame({"group": np.asarray(groups), "diff": diff}).groupby("group")["diff"].agg(["sum", "size"])
+    sums, sizes = by_group["sum"].to_numpy(), by_group["size"].to_numpy()
+    draws = np.random.default_rng(seed).integers(0, len(by_group), size=(N_BOOTSTRAP, len(by_group)))
+    lo, hi = np.percentile(sums[draws].sum(axis=1) / sizes[draws].sum(axis=1), [2.5, 97.5])
+    return {"mae_vs_persistence": float(diff.mean()), "mae_vs_persistence_lo": float(lo),
+            "mae_vs_persistence_hi": float(hi)}
+
+
+def _score(split: str, test: pd.DataFrame, preds: dict[str, np.ndarray]) -> list[dict]:
+    """One comparison row per candidate, each against persistence on the same rows."""
+    y = test[config.TARGET_COL]
+    return [{"split": split, "split_label": SPLITS[split], "model_key": key, "model": CANDIDATES[key],
+             **_metrics(y, pred), **mae_difference(y, pred, preds["persistence"], test["site_id"])}
+            for key, pred in preds.items()]
 
 
 def load_model_rows() -> pd.DataFrame:
@@ -129,12 +177,9 @@ def external_test(l01: pd.DataFrame, l02: pd.DataFrame) -> tuple[list[dict], int
     rows = []
     for split, (train_mask, test_mask) in settings.items():
         train, test = l01[train_mask], l02[test_mask]
-        for key, name in CANDIDATES.items():
-            if (split, key) in SKIPPED:
-                continue
-            pred = _make_candidate(key).fit(train, train[config.TARGET_COL]).predict(test)
-            rows.append({"split": split, "split_label": SPLITS[split], "model_key": key, "model": name,
-                         **_metrics(test[config.TARGET_COL], pred)})
+        preds = {key: _make_candidate(key).fit(train, train[config.TARGET_COL]).predict(test)
+                 for key in CANDIDATES if (split, key) not in SKIPPED}
+        rows += _score(split, test, preds)
         log.info("  %s done.", SPLITS[split])
     return rows, len(l02)
 
@@ -179,15 +224,11 @@ def run() -> pd.DataFrame:
     rows = []
     forecast_preds = {}
     for split, folds in splits.items():
-        for key, name in CANDIDATES.items():
-            if (split, key) in SKIPPED:
-                continue
-            pred = evaluate_split(df, folds, key)
-            scored = ~np.isnan(pred)
-            rows.append({"split": split, "split_label": SPLITS[split], "model_key": key, "model": name,
-                         **_metrics(y[scored], pred[scored])})
-            if split == "forecast":
-                forecast_preds[key] = pred
+        preds = {key: evaluate_split(df, folds, key) for key in CANDIDATES if (split, key) not in SKIPPED}
+        scored = ~np.isnan(preds["persistence"])
+        rows += _score(split, df[scored], {key: pred[scored] for key, pred in preds.items()})
+        if split == "forecast":
+            forecast_preds = preds
         log.info("  %s done.", SPLITS[split])
 
     external_rows, n_external = external_test(df, load_external_rows())
@@ -199,13 +240,11 @@ def run() -> pd.DataFrame:
 
     # Pick the better ML model on the forecast split and save it.
     forecast_r2 = comparison[comparison["split"] == "forecast"].set_index("model_key")["r2"]
-    best = max(ML_MODELS, key=lambda k: forecast_r2[k])
+    best = max(SELECTABLE, key=lambda k: forecast_r2[k])
     train_idx, test_idx = splits["forecast"][0]
-    forecast_model = FeatureModel(best).fit(df.iloc[train_idx], y.iloc[train_idx])
-    final_model = FeatureModel(best).fit(df, y)
+    forecast_model = _make_candidate(best).fit(df.iloc[train_idx], y.iloc[train_idx])
     os.makedirs(config.MODEL_DIR, exist_ok=True)
     joblib.dump(forecast_model.estimator_, config.FORECAST_MODEL_PATH)
-    joblib.dump(final_model.estimator_, config.BEST_MODEL_PATH)
     with open(config.BEST_MODEL_NAME_PATH, "w", encoding="utf-8") as fh:
         fh.write(CANDIDATES[best])
 
@@ -219,17 +258,21 @@ def run() -> pd.DataFrame:
     test.to_csv(config.FORECAST_PREDICTIONS_PATH, index=False, encoding="utf-8-sig")
     log.info("Saved %s (best on forecast split) and its forecast-split predictions.", CANDIDATES[best])
 
-    table = comparison.pivot(index="model", columns="split", values="r2")[list(SPLITS)]
-    table = table.reindex(list(CANDIDATES.values()))
-    print()
-    print("  R² by evaluation split")
-    print(table.round(3).to_string(na_rep="n/a"))
+    for value, heading in (("r2", "R² by evaluation split"),
+                           ("mae_vs_persistence", "MAE minus persistence's MAE (pp; negative = better)")):
+        table = comparison.pivot(index="model", columns="split", values=value)[list(SPLITS)]
+        print()
+        print(f"  {heading}")
+        print(table.reindex(list(CANDIDATES.values())).round(3).to_string(na_rep="n/a"))
     print()
     persistence = forecast_r2["persistence"]
     verdict = "beats" if forecast_r2[best] > persistence else "does NOT beat"
     print(f"  Forecast split: {CANDIDATES[best]} R²={forecast_r2[best]:.3f} {verdict} "
           f"persistence R²={persistence:.3f}.")
     print(f"  External tests use {n_external} July-survey rows not valued by the January survey.")
+
+    from src import backtest   # imports this module
+    backtest.run()
     return comparison
 
 

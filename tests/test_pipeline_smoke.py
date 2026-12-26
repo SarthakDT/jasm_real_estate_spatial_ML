@@ -12,9 +12,11 @@ import os
 import joblib
 import pandas as pd
 
-from src import config, evaluate, fab_impact, features, load_data, train
+from src import config, evaluate, fab_impact, fab_inference, features, load_data, train
+from tests.conftest import requires_raw_data
 
 
+@requires_raw_data
 def test_pipeline_end_to_end():
     load_data.run()
     stage1 = pd.read_csv(config.STAGE1_PATH, encoding="utf-8-sig")
@@ -39,13 +41,21 @@ def test_pipeline_end_to_end():
     expected = {(split, key) for split in train.SPLITS for key in train.CANDIDATES} - train.SKIPPED
     assert set(zip(comparison["split"], comparison["model_key"])) == expected
     assert comparison["r2"].notna().all()
-    model = joblib.load(config.BEST_MODEL_PATH)
+    assert (comparison["mae_vs_persistence_lo"] <= comparison["mae_vs_persistence_hi"]).all()
+    backtest = pd.read_csv(config.BACKTEST_PATH)
+    assert set(backtest["survey"]) == {"L01", "L02"}
+    assert backtest.loc[backtest["scope"] == "origin", "target_year"].max() == config.YEARS[-1]
+    assert os.path.isfile(config.BACKTEST_FIGURE)
+    model = joblib.load(config.FORECAST_MODEL_PATH)
     assert hasattr(model, "predict")
     preds = pd.read_csv(config.FORECAST_PREDICTIONS_PATH, encoding="utf-8-sig")
     assert set(preds["valuation_year"]) == {y for y in config.YEARS if y > config.FORECAST_TRAIN_MAX_YEAR}
 
     evaluate.run()
     assert os.path.isfile(config.CHART_PATH)
+    importance = pd.read_csv(config.PERMUTATION_IMPORTANCE_PATH)
+    assert evaluate.LOCATION_GROUP in set(importance["feature"])
+    assert len(pd.read_csv(config.LOCATION_ABLATION_PATH)) == 3
     diagnostics = json.load(open(config.SPATIAL_DIAGNOSTICS_PATH, encoding="utf-8"))
     # Observed changes must be spatially autocorrelated: that is why the
     # comparison includes a spatial-block split.
@@ -53,11 +63,16 @@ def test_pipeline_end_to_end():
     assert diagnostics["observed_change"]["max_p_value"] < 0.05
 
     results = fab_impact.run()
-    main = results["main"]
-    assert main["ci_low"] <= main["estimate_pp"] <= main["ci_high"]
-    assert main["n_near_plots"] > 0
-    assert {r["survey"] for r in results["by_survey"]} == {"L01", "L02"}
-    years = [row["year"] for row in results["event_study"]]
-    assert fab_impact.REFERENCE_YEAR in years
-    for path in (fab_impact.BANDS_FIGURE, fab_impact.EVENT_STUDY_FIGURE, fab_impact.MAP_FIGURE):
+    primary = results["summary"]["primary"]
+    assert primary["control"] == "kyushu" and primary["n_comparison_sites"] > 100
+    assert primary["ci_low"] <= primary["estimate_pp"] <= primary["ci_high"]
+    assert results["headline_range"]["low"] <= primary["estimate_pp"] <= results["headline_range"]["high"]
+    for spec in results["event_studies"].values():
+        assert fab_impact.REFERENCE_YEAR in [row["year"] for row in spec["coefficients"]]
+        assert 0 <= spec["pretrend"]["p_value"] <= 1
+    for test in results["inference"]["placebo"]:
+        assert test["n_placebos"] >= 100 and 0 < test["p_value"] <= 1
+    assert results["inference"]["municipality_clustered"]["primary"]["n_treated_clusters"] > 0
+    for path in (fab_impact.BANDS_FIGURE, fab_impact.EVENT_STUDY_FIGURE, fab_impact.MAP_FIGURE,
+                 fab_inference.PLACEBO_FIGURE):
         assert os.path.isfile(path)

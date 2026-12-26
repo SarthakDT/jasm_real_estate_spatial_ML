@@ -15,7 +15,7 @@ from src import evaluate, fab_impact, features, load_data, train
 STAGES = {
     1: ("Load MLIT land-price data", load_data.run),
     2: ("Build features", features.run),
-    3: ("Train and compare models", train.run),
+    3: ("Train, compare and backtest models", train.run),
     4: ("Analyse forecast errors", evaluate.run),
     5: ("Estimate the fab's effect on land prices", fab_impact.run),
 }

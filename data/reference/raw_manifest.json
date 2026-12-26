@@ -1,0 +1,1257 @@
+{
+ "chika_kouji/L01-19_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-19/L01-19_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-19_40.xml": "58ac3b7c84e04e2f6afc629e716a91eb176feb2c42b1bd5d841e0922efa04cc7",
+   "L01-19_40.geojson": "228d7095117bd92c3cc581f7460ed0b3356106233f2299140bd1828b940469f5"
+  }
+ },
+ "chika_kouji/L01-19_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-19/L01-19_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-19_41.xml": "a2cb81c37860d5314e62514d86a42b1af695650e96f875a9b7adca828b2dc726",
+   "L01-19_41.geojson": "6eb4e96309d5794bce26528f852e9452bb39b93e4aeee41f3492af563c6e80cc"
+  }
+ },
+ "chika_kouji/L01-19_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-19/L01-19_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-19_42.xml": "b2ea53bfa39be75e1d1de4c9ddf58136c0a61a457ca585dabbf2b81240e3abf7",
+   "L01-19_42.geojson": "5dfd4c816c18c95ea8cd2f10bf27d328eaa2335b3097604e587d45622a93b370"
+  }
+ },
+ "chika_kouji/L01-19_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-19/L01-19_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L01-19_43.xml": "73b01e20509b29f108d74d7bc5b60411ff7376865e2fd16c39025b18492d7d5a",
+   "L01-19_43.dbf": "d7fbf1d4cf8347dee64e24530d217122c52b69fc9ec70c4c932d8085fecdb487",
+   "L01-19_43.geojson": "cf6b761887b84322140317d364fae0751b02e60f72719be3f28ec035664c503f",
+   "L01-19_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L01-19_43.shp": "160b49350c8b5ab665a590b31821eb8de6928ba48f57c6bd5cff82aa89026701",
+   "L01-19_43.shx": "7683c43510e5b8594d40996c7630406ace83d94b7448985784fcf50e62910297",
+   "L01-19_43.xml": "3daa43c981627369549cb551809d786c9cce4edf0f1b8acadd48e48e705a5537"
+  }
+ },
+ "chika_kouji/L01-19_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-19/L01-19_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-19_44.xml": "8dc7d3193d63498151a55e0fbab6cce962dd7561954f371a9342b01864991102",
+   "L01-19_44.geojson": "7968234a70fce0a92d018d3c3a3510f3993d48f1a0e1d4c723759b7d770fc53c"
+  }
+ },
+ "chika_kouji/L01-19_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-19/L01-19_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-19_45.xml": "141641237e8020399a635f9dbff54a61e8ab0b0ae20a9fa4e04d3d02d0f26a2e",
+   "L01-19_45.geojson": "e6e7a36cdfb16d82a016e3e43f8a77e5526e2eda41b3cfed036675b630af59ff"
+  }
+ },
+ "chika_kouji/L01-19_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-19/L01-19_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-19_46.xml": "967408ae404278d4f5b7930eb3bc8e9826b61deaf6f570c632f5b45611d5d26a",
+   "L01-19_46.geojson": "c0554bbf1854ac96ec6f76e5488852330ce36a87d1b437170640024c8714b07f"
+  }
+ },
+ "chika_kouji/L01-20_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-20/L01-20_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-20_40.xml": "a0869029c277748e90740e918ff0902654cc9a1c8161c10b1875f098ac8c47f5",
+   "L01-20_40.geojson": "9c4c2639149dbd8fc3d6bd3e03d5034a50bcb017b7190435f9152708785a766e"
+  }
+ },
+ "chika_kouji/L01-20_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-20/L01-20_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-20_41.xml": "e256e94f8651cb289570472f50e830525beaad4e64ddcc34b9b1e3777f5019db",
+   "L01-20_41.geojson": "625f67c7c2a90fea6569393e9465763bae8eab81deb3f069208ecc4a2c813b5d"
+  }
+ },
+ "chika_kouji/L01-20_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-20/L01-20_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-20_42.xml": "ba89ce2252547f3e8f5c92f119d0246862b70fba5be23c18ad9bd5d3d2124368",
+   "L01-20_42.geojson": "c7a8750afa60d3435d13aca6e2445512ba96f6c6fc39c37a88d841a0bd24c344"
+  }
+ },
+ "chika_kouji/L01-20_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-20/L01-20_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L01-20_43.xml": "a11ee72b8f9320dec798b63b2fd22fc2c11734d3baf517119b385c80047c3c6b",
+   "L01-20_43.dbf": "01768bebcf58c31d9bb135cc3c70cc3f76de317207eead920046d291641d3b8c",
+   "L01-20_43.geojson": "aef64203bd7157eb286831377006a1496ec605d2a4336970782209cca12337bc",
+   "L01-20_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L01-20_43.shp": "c179d8b690b702d27a50bf25398fef421dd56413747825c74dc2151994fc383d",
+   "L01-20_43.shx": "f9286b79ad9fee943912c2e3df081ce8afd7f08d3687a9f816d37d34b0f2f99b",
+   "L01-20_43.xml": "22e751c28a78a66b9d47d260ca5cc1f1552c1d6eea552b39f83d9ace50ac8945"
+  }
+ },
+ "chika_kouji/L01-20_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-20/L01-20_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-20_44.xml": "700ebb8c94cd89a1d316b6e81bd4ecca03b196813edf6204afd98a10b11e322c",
+   "L01-20_44.geojson": "d80eeeac9ee5144e33f1393d1eb35145a7ad66fa7e9843ef3c74a0b4840bb342"
+  }
+ },
+ "chika_kouji/L01-20_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-20/L01-20_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-20_45.xml": "b8797f003bdb081d335899c2dbbbd095a24c4947a47b62843a99767fe8b36196",
+   "L01-20_45.geojson": "b6c7d38304ba7fe9b609fa359d4780047be27d855594e9384393013e98370e33"
+  }
+ },
+ "chika_kouji/L01-20_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-20/L01-20_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-20_46.xml": "ebf97165312f3934699de24e16c873fc5024ed59e1937be240e7dc853dc4ef80",
+   "L01-20_46.geojson": "5a590f763b8cc8418754871d19318e58a433cd87d7dce7647f052c28967fbb29"
+  }
+ },
+ "chika_kouji/L01-21_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-21/L01-21_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-21_40.xml": "45a0db368f28c0c9f984ebba8a353541a947f0eaf3defa44525230cca96c35a7",
+   "L01-21_40.geojson": "ad92785686851d15915d234485210e5e4cecba1921e80b0bdd39f93f5ba14185"
+  }
+ },
+ "chika_kouji/L01-21_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-21/L01-21_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-21_41.xml": "94c7a29af40deb12618dfcb6a3511a816a108615403c88ac6fa6bab361c85316",
+   "L01-21_41.geojson": "8ec590bf0108a51dd6bdcc02ea8190e527be5cfcbc221b2661a39e07f07358f6"
+  }
+ },
+ "chika_kouji/L01-21_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-21/L01-21_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-21_42.xml": "b210273fd2fab0f2c0d2d1861b7c6e7d481ccb8de3ebf005814838b42caf6105",
+   "L01-21_42.geojson": "9328028348a02aab7e9ade7b281054ba30f324a31b9ea3495410d0f0002ccb9e"
+  }
+ },
+ "chika_kouji/L01-21_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-21/L01-21_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L01-21_43.xml": "853c8762c9c108826ec43b24a1587ffb67d54bacdce8bff7a1e0d2b69618362f",
+   "L01-21_43.dbf": "ef808f65cc3935e459e748aa4c02c4e43aa4a7d740549f32295826e9d9632038",
+   "L01-21_43.geojson": "d832343635b784373317c3748b008105123c3c626c25934251c8ea09e4bdf3c4",
+   "L01-21_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L01-21_43.shp": "49c6e7f5e14636196f1851a3f9788b0a0f265e7b93594497bd872ee5173f1721",
+   "L01-21_43.shx": "6e09ec46601d30d241341c99cd8e6e6cfd9a97f6ef0569503eb25ac1328bdd0e",
+   "L01-21_43.xml": "c5908458541ac2a0acc2000ee6e3d8c535dbd3bcf76c88b1add31484968e3556"
+  }
+ },
+ "chika_kouji/L01-21_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-21/L01-21_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-21_44.xml": "351a5b671c6ed703a065e82bfa239b195b96357f15e1a4201b8f7f0971e469c7",
+   "L01-21_44.geojson": "ce0fe9acae3004272e9311d991cfb6fbfb4055cf9f93940085a04e83bdd743cb"
+  }
+ },
+ "chika_kouji/L01-21_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-21/L01-21_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-21_45.xml": "55f94913467722da52168c868c0d97958485e48bf8a06b40d5f63e35cca0cc4f",
+   "L01-21_45.geojson": "827038bbc3a8802876c219c523bc9bc58e8730f540ae4b6f82171620bad8f8cc"
+  }
+ },
+ "chika_kouji/L01-21_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-21/L01-21_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-21_46.xml": "514c09871460fe1274265255de2f63ba009fc321615129d876385cbeae68556e",
+   "L01-21_46.geojson": "24009039943ce9c45b4350c823641bf378359513d75db3f0bd4769417799b4d7"
+  }
+ },
+ "chika_kouji/L01-22_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-22/L01-22_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-22_40.xml": "26b23d49ee6a723894ad4033b2cf7981d0fe022a2c33c2ec12a3c01ffcdb5565",
+   "L01-22_40.geojson": "141cb62915aa18e45c4a838db1acd9c104a13c494b8484729d6114f4932e1f52"
+  }
+ },
+ "chika_kouji/L01-22_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-22/L01-22_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-22_41.xml": "031949c615ef66725845f586764c7d99084a482ab24a56a2471f9bd746f96091",
+   "L01-22_41.geojson": "5543c51029009f27022d9b75083dab8257a4e55757b9c6d838bb9694e6ac67e1"
+  }
+ },
+ "chika_kouji/L01-22_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-22/L01-22_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-22_42.xml": "6509572e45cebea860c52ae93f61a2df071862726c85354c8770a14fe7047d93",
+   "L01-22_42.geojson": "216b1513e7c3c9763cb021dead0a63ac2f52b2d8e75fb459969219cd45ba8680"
+  }
+ },
+ "chika_kouji/L01-22_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-22/L01-22_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L01-22_43.xml": "012cf891aba1ae9499eb77716ec8862c4578a9cdbe69c63814cfa2af8c46dc9a",
+   "L01-22_43.dbf": "141c98e690430dad19dfac57e8a8e19b6c249d24012588b7e5af746799f50c22",
+   "L01-22_43.geojson": "13bbc4b07a8d28acd7214af58521f4939281f1399f407a4bc639951897c236fd",
+   "L01-22_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L01-22_43.shp": "9761a90d3f09800413971d976bf819c743c1c48cc1da924d466b6555a06f88c2",
+   "L01-22_43.shx": "53f73765ed1a6269ccae07acacddf2c2f3439b7a4d7f0be0a50156551b9c8e9a",
+   "L01-22_43.xml": "9d5b114ab3df5531d33952c38cff2564e252aee4106cb9f6e552f57f4c4728fc"
+  }
+ },
+ "chika_kouji/L01-22_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-22/L01-22_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-22_44.xml": "4dd99b7427dfce9a5d6d4a1c04f5ca954b4a2f1f7b905c8381f30a884d995a7b",
+   "L01-22_44.geojson": "827947221ac275e616c024d6604aa825f889983cf034bd93d098040a648d3b6b"
+  }
+ },
+ "chika_kouji/L01-22_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-22/L01-22_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-22_45.xml": "70b7f739052064f6e01842abe8dc68ff5ebaca0b791d5d2bfdb41e9c97dba2ed",
+   "L01-22_45.geojson": "d7f7a6a25fdcb7ffb43287b93f201debebaad6bdcae9e88003f4ac1362c41f0a"
+  }
+ },
+ "chika_kouji/L01-22_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-22/L01-22_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-22_46.xml": "26150b9500e701c1f4269dfd206b60ee428e39747999597d7b2602cc0b4b5cba",
+   "L01-22_46.geojson": "a281ef04e5431cc15fb75d29cc1961bea03e180b7f66b8af00a0b8b52930fd0c"
+  }
+ },
+ "chika_kouji/L01-23_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-23/L01-23_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-23_40.xml": "cc7b0699aac8d4d10f74b1e71b0d2b13886c4b9268117682a4e20a279371202d",
+   "L01-23_40.geojson": "335a50cc539e50f01a3ddd713a8659aa53898a1b0a13f57cc3c52668753a9d3d"
+  }
+ },
+ "chika_kouji/L01-23_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-23/L01-23_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-23_41.xml": "1617a41cde37f4f4ff0fad035f720da0433cfa03d5d0174e933089979f801767",
+   "L01-23_41.geojson": "fe886027341aeb8251ea6459efb9e730980a1a510cc13ec8d843f1104351edcc"
+  }
+ },
+ "chika_kouji/L01-23_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-23/L01-23_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-23_42.xml": "8e82bd3ff41340125253811ef3b08d5f780ba058fb7cd851910512c4fadcf381",
+   "L01-23_42.geojson": "af5adad304261f524e98fa543ce305436ed13e41eeac9bb0920a38ff65fa6941"
+  }
+ },
+ "chika_kouji/L01-23_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-23/L01-23_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L01-23_43.xml": "af39cc8c0e5bc4e902df0946df46d6480e9df6727217f58b2619f2c8159eaddc",
+   "L01-23_43.dbf": "15099e16fe8ffd9db4a77cc0b98db3f20d11d722112ffdc18d0598d45536399c",
+   "L01-23_43.geojson": "32f1c24350f10949a92c539d9a5a856f1665acabc06e92d4afd9d41cfeaa95dd",
+   "L01-23_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L01-23_43.shp": "edb881a2427afbb774853ac823b45111750183dfb482b4ef25025e20527f5217",
+   "L01-23_43.shx": "ff7a4b988de3a0ce96250968addfca8e04568bf1346ab712d8914f1dc5b59a22",
+   "L01-23_43.xml": "0c749e9f360593191906f4e8be9d54d671e1e1d694ee53e6883eb5cf9eb44221"
+  }
+ },
+ "chika_kouji/L01-23_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-23/L01-23_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-23_44.xml": "7fa38eccd7318cd1bae68990c180418f2db472aca5b917afcd5bb9417910906a",
+   "L01-23_44.geojson": "8a143bf0788991daeb77eec9f89a6c85b94fe7536525f9aa0ce0927501ad61a4"
+  }
+ },
+ "chika_kouji/L01-23_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-23/L01-23_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-23_45.xml": "ccd39ba2f91c0984856643412be360df38478723045f934f2fe6255126aef20b",
+   "L01-23_45.geojson": "15d586617c9adf79652ac3eded4fb8eba0ade40340d7451eedfc08b33eda0389"
+  }
+ },
+ "chika_kouji/L01-23_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-23/L01-23_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-23_46.xml": "9882da1af75fdac513f20d8b84a645a4baf49f463a2d9e046610bb8ec948a0b9",
+   "L01-23_46.geojson": "7017744d3f4d8fe0457492ac7c03de334487d5a98d3c4f1962306d2f42601dd2"
+  }
+ },
+ "chika_kouji/L01-24_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-24/L01-24_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-24_40.xml": "dbc7bad19ed4b7cc2fdc560cf91a70f9d1e25c249f85714951e2f001cc16a976",
+   "L01-24_40.geojson": "24c978c56ebc717b5b561ccb573f8c08cfcaeed2fe06af427f91e728b534ac37"
+  }
+ },
+ "chika_kouji/L01-24_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-24/L01-24_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-24_41.xml": "14c4c1340be813896c954fd145d9effe533e0634dec4881e64d128c48b27114a",
+   "L01-24_41.geojson": "3fe429db0e15dbcb93e65460371799dc521241a59d1b5666b688000faceff8a2"
+  }
+ },
+ "chika_kouji/L01-24_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-24/L01-24_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-24_42.xml": "6889bf8a26e205512230364141bc43ee8b3729d97128c2186fa772ac3420d144",
+   "L01-24_42.geojson": "2c46ce4d5eb26a1190b3d3514e331cdbcdbfb45fb96e6adefc8800fd4ee441ab"
+  }
+ },
+ "chika_kouji/L01-24_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-24/L01-24_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L01-24_43.xml": "c9f8fdd716557a46ea7053fc146d52f02220f880e2668914e9a2a1b6cdb775c2",
+   "L01-24_43.dbf": "e28264dfc6fd3e19927ec1bab7c10cde3963f66909f1c6b6a8d67bfcaee42682",
+   "L01-24_43.geojson": "fd18bf75fc57af10bd7701726c3ea9a9e474a740814d7abb829dd6c00e4f8ea7",
+   "L01-24_43.prj": "1761bb7f37f73fd0eb043175a78403ba37ff1066299987c116fd43bbd0057eae",
+   "L01-24_43.shp": "87cde3cacbc2abb50afd295b27ba0678dfe21d9a1ff8c84616b60f161fae5e40",
+   "L01-24_43.shx": "a399740957b1093cf5635441a98757315e0c2a8c2205ca54ba36fd19b74b36c3",
+   "L01-24_43.xml": "d36a3e480edab5ec1f3029da1abe9aa9e4417a632b63800a0272c00dd1231d4d"
+  }
+ },
+ "chika_kouji/L01-24_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-24/L01-24_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-24_44.xml": "aed6ac453f1a313d0599fc41b29af25e8ad2b79c57dbb090412194ee25bdb11b",
+   "L01-24_44.geojson": "f353c7a9c3e0433347e051ba5889716bfdf82f61a619157b81ba86eca8fa01b3"
+  }
+ },
+ "chika_kouji/L01-24_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-24/L01-24_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-24_45.xml": "dc9f53ccf973fa9b878dfaf45d875b899c02a52f72b9a5e5079bca5a9e26d903",
+   "L01-24_45.geojson": "1e75ee6da5b41247fd7f0dc77c53e7c95a449d3fe97298011813e89053f003cc"
+  }
+ },
+ "chika_kouji/L01-24_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-24/L01-24_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-24_46.xml": "56b12a2d96ea6700df56dbed912d007e9d2bfd733a7702d526f5e627e7ccf0a2",
+   "L01-24_46.geojson": "e56612cf8143c5ff13e5c6afeb75fadfd31a91f767389cb01dedd4b89aba5897"
+  }
+ },
+ "chika_kouji/L01-25_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-25_40.xml": "cd20eaa4417586bb31a8030f2999cc0090d72811801e284b9a18737309120fe9",
+   "L01-25_40.geojson": "50afa2b06935e340d0c799d73e7e11e92e90d6f0b43202f59c71698481ed97a7"
+  }
+ },
+ "chika_kouji/L01-25_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-25_41.xml": "dad658c30d5b4768c87e8ba09321a83e455c180ee0e917656588fc2e4607c89d",
+   "L01-25_41.geojson": "df2baedfb8efcc96c830ace4e2d1f6cee302b7c57bab086902480d9fd1f07874"
+  }
+ },
+ "chika_kouji/L01-25_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-25_42.xml": "c9bc8c24a08f98c05f78a3765375c4672ec3eed3cb31a64b557c5e798265243b",
+   "L01-25_42.geojson": "4065d06d37862ae6e559df0a7cea9ca56186957e4c7667de67777aa179dea08f"
+  }
+ },
+ "chika_kouji/L01-25_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L01-25_43.xml": "4d4de74f8fdd1ba63f5d279bd4d52745263636607d17a5002f6373a36957effb",
+   "L01-25_43.dbf": "6aedf6c9b7f893e79142579ea837f96063c40b5ffd326428772bdddb7c93ea0e",
+   "L01-25_43.geojson": "67a11c79f15860e9683d4fe1ed61b668be33bb73ea3bf07a234218db4567520a",
+   "L01-25_43.prj": "1761bb7f37f73fd0eb043175a78403ba37ff1066299987c116fd43bbd0057eae",
+   "L01-25_43.shp": "8475062cf879d6ebbcd5ff672f8fb4da6e2663b5a1b1dc03dce8f1fcd508137a",
+   "L01-25_43.shx": "d8a9a1f48e3d59f5c23778ac67666f7b63b555b06acb34fb4225ecfb502d584a",
+   "L01-25_43.xml": "4c864777f472d6601e32119fef4751761c6d4f93e9db411c7f9317d40427b02f"
+  }
+ },
+ "chika_kouji/L01-25_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-25_44.xml": "de8f3418b42a95efea4abf40b278610d0faff767517ab1b0c51aa12732251482",
+   "L01-25_44.geojson": "886838a4adf12840f2044eab65d81dc7be405b0a9cb5fc4b89bd9166a0ac07ee"
+  }
+ },
+ "chika_kouji/L01-25_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-25_45.xml": "c417c2eab2eb478a3160ca64ccce7b511d2c82543c870f5d379534a2bfe72e12",
+   "L01-25_45.geojson": "9ae91b2447d739a4b2f4d60f6b9974231bce8d47ac7fca8e308e3b155780a254"
+  }
+ },
+ "chika_kouji/L01-25_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-25_46.xml": "8025656e3b0c3783237a0f58c58c56d6f1d7ed2dc13de3322147e05a98bd3ecd",
+   "L01-25_46.geojson": "cd969afd45b8d2c3e78848efd538e50535ae2d09481b323433393554b6d06b19"
+  }
+ },
+ "chika_kouji/L01-26_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-26_40.xml": "28dbe9e1ad338048a6035fa6258e9400c16d45d0a094f78fdd2b2759483e29fb",
+   "L01-26_40.geojson": "3a366b1c6103f541934ac716fd899a454f681d65d8b203099ccffacee66da62f"
+  }
+ },
+ "chika_kouji/L01-26_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-26_41.xml": "fd810997a0ad17fa15ecb2e6226d325d35cc48c75f6ef0e500e945e6d8d96558",
+   "L01-26_41.geojson": "0d29518204653dae58c6fd6fd70203f681005ab65b2fc7f6437abe5c3c564455"
+  }
+ },
+ "chika_kouji/L01-26_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-26_42.xml": "65080df2db924c85b9e19c7529b07f7697c0dd069076ee10c589c3537e47374f",
+   "L01-26_42.geojson": "4a37e5cf0e4eb7060cc2d344a3160bb9742793ef1758c9c088dd78e678e87804"
+  }
+ },
+ "chika_kouji/L01-26_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_43_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-26_43.xml": "85137c203d38ec2014b62e14374999d6c2b4d7846a729a9ddcc0286d8ac180ee",
+   "L01-26_43.geojson": "ec5059b3353539dcb76ad89d435cdcbad6d795e84684b7e121cff94817617273"
+  }
+ },
+ "chika_kouji/L01-26_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-26_44.xml": "0b0372dc863f739cfaec2e61a2db7c34fb8468c005d8aff49ff8b0def9f59e70",
+   "L01-26_44.geojson": "f172dd51fdf1ca2d538861bc871901b8a018292d285eb963f050e201467d324c"
+  }
+ },
+ "chika_kouji/L01-26_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-26_45.xml": "159f6c114c33ef1362b0168fbc7518afab6d43870b4aa4510b58dfccd5632442",
+   "L01-26_45.geojson": "b5161f251a45b0d81faddcc0e7b13d9e986039c5229839cb44dc9f4a1f4f1a3c"
+  }
+ },
+ "chika_kouji/L01-26_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L01-26_46.xml": "c12319668f4dfe1772e04496c5a9ca39f047c1f411d1683d277efd60b5d57930",
+   "L01-26_46.geojson": "7e885288b63633d7acd228baa49752226ca3555c6b5c80f13c9af3dc678e05db"
+  }
+ },
+ "hazards/A31_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/A31/A31-12/A31-12_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "A31-12_43.dbf": "fecbeafc4247b8daa56a0c4fe82c9e86d919827a4c536b4cb93b78007815149e",
+   "A31-12_43.prj": "948dce062cac96ab722c10f59204ddbaf45202cc59b53fc1b8d0fad2832ee3e5",
+   "A31-12_43.shp": "481ee0f620c2171e871c3eeee46068cbce05e99ccc459a12651adcd286392134",
+   "A31-12_43.shx": "f058466f6054989d5d6f530d73d4d193bdb52c0852a269a22f1c8e54dfe86034",
+   "A31-12_43.xml": "d20958cee032a96fffae50b5c9827111ddf3999c33d16511f4214b82462f0795",
+   "KS-META-A31-12_43.xml": "5a8ae49d9117af12d3be3a089c63e8993df05c86c14e14e9af0202679a4916a8"
+  }
+ },
+ "hazards/A33_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/A33/A33-18/A33-18_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "A33-18_43.xml": "3100536c956fb6d138c4f2e77138e639137e648103c8754e5dd976ae4c6354d2",
+   "A33-18_43Polygon.dbf": "d556c7291e333a6ffd006631b962a2d0fdb1f7e75632c67808a74d3949db04d5",
+   "A33-18_43Polygon.prj": "1761bb7f37f73fd0eb043175a78403ba37ff1066299987c116fd43bbd0057eae",
+   "A33-18_43Polygon.shp": "af97f9c4f28e50a59d65aba5165f02ae79e1d83fd36c4b306d065870ec4fc4ed",
+   "A33-18_43Polygon.shx": "892c91ed963ae31a34e5b96688fb63e93772d5b1fc25708bf2ce0954cc25f674",
+   "KS-META-A33-18_43.xml": "9fda28cc771d8a75d96f92faf852700c1e6a48fa4be8581b26c08963eb8a8bcf"
+  }
+ },
+ "hazards/N03_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2023/N03-20230101_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-N03-23_43_230101.xml": "73a5a0aec6b0e1f4899c5b0e17fdbb97f677f366b9b1116706fd757958394dcb",
+   "N03-23_43_230101.dbf": "2c4b547df90ecd517a3f364a6421a2dcb418e8b3c7cde98f49fda8a7c50aa1b0",
+   "N03-23_43_230101.geojson": "1eedb2d0c6f3306ef7a10c40d950d8d7fb0ad7b387112f5f1774b15d9b932bf3",
+   "N03-23_43_230101.prj": "1761bb7f37f73fd0eb043175a78403ba37ff1066299987c116fd43bbd0057eae",
+   "N03-23_43_230101.shp": "21315d362e0723876fdd81431765f80236a242cb78bb5037a5fe209bf60b5532",
+   "N03-23_43_230101.shx": "64204504e582aa69a1d95aae2cdd077344dcda1d7355adf704fa5e5002690e6e",
+   "N03-23_43_230101.xml": "32689bc541386cf72cd34b6aefe3cadb58e4a1c133cb347abb077acb543d63aa"
+  }
+ },
+ "prefectural_survey/L02-15_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-15/L02-15_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-15_40.xml": "5b71132a778f18f1367a845e676343682296223d536f619866ac9a0f9141ba75",
+   "L02-15_40.dbf": "c0b199dbc3e448a05e9756944888b3b28b15d92869bea64743bb89fc13b68466",
+   "L02-15_40.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-15_40.shp": "90ee051843367c03de9b07f1f0edf29828fba87681fb9979da273489fea82101",
+   "L02-15_40.shx": "54e224b68cb4273d739580cf58429f88142afc97522093c3a2f4dea2f1cd162b"
+  }
+ },
+ "prefectural_survey/L02-15_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-15/L02-15_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-15_41.xml": "e9a214afff64dcfeeb189bd38fe6c9cb3b7fbb74af2c347da27940e5c14835f3",
+   "L02-15_41.dbf": "506ae087bd4f262c79422f36f7a70de5d83343fe8f931846cf5bf9986a331678",
+   "L02-15_41.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-15_41.shp": "bf9fc9edfa9e653c2fb6441437928340b34860e8904fb178488c0ef9cbfe1136",
+   "L02-15_41.shx": "db75a851e7ebf74ad31af4f2f2df8e43db787576f7dead22f4ab679cc2d7536d"
+  }
+ },
+ "prefectural_survey/L02-15_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-15/L02-15_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-15_42.xml": "e12dc39d704dd9344212245f27ecdce005754cd8c14c5f89ea195f266f6c0e19",
+   "L02-15_42.dbf": "b8683f0567bf5ea6cd135f263e7051b71661187a984e99c0f38e0a256172d4ff",
+   "L02-15_42.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-15_42.shp": "550b931122b02886cd08760d171cf83d43e12e371247008d19d53f532a97dc52",
+   "L02-15_42.shx": "6c91713353cacf9bd1e09294f7c8bf43ae1476d679b85cff0b4df59cdde3d431"
+  }
+ },
+ "prefectural_survey/L02-15_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-15/L02-15_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-15_43.xml": "7418390701c1da612024ac8bf5bed29ade4e7f3ea59570696aacceb7d01d4e95",
+   "L02-15_43.dbf": "09c2b38c3b302e41e28cc883dad771cf96ef4e9fbb870fafd68e589b88fef0c2",
+   "L02-15_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-15_43.shp": "129e1bd1ab8626e0e991a05aea94034cedaec93dee5f8f639d2a5d9c7ac12b11",
+   "L02-15_43.shx": "6ddafc2d6bfd55cb686e47411ef27126db923803db5cf094685072eed060041d"
+  }
+ },
+ "prefectural_survey/L02-15_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-15/L02-15_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-15_44.xml": "33d62b2f434b4ac227ba51a9edba70cdf6ef5e7855ef6a514067ac7f4f3be55d",
+   "L02-15_44.dbf": "b07940e3d1bf768209cdde2396a26b9998aff4c923f7e3422817709a9af4f3e6",
+   "L02-15_44.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-15_44.shp": "bf4bbceb4e922d2d36df57d5ddfc453bf40166ed1068ce4971a2b90329c5d5b0",
+   "L02-15_44.shx": "defd5d0fcefda3ad04f8c5a4d97af7713abfc07fb0279fcce25d3de6722a1af4"
+  }
+ },
+ "prefectural_survey/L02-15_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-15/L02-15_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-15_45.xml": "290fed5bc86cc8d6f8f55a64ca60efa91484dde379a53a37a21dd3190270e7f6",
+   "L02-15_45.dbf": "718faee63245a2a2fba3e0246665c601c5280072718da82eea7b9d973b6eabf4",
+   "L02-15_45.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-15_45.shp": "7b5cc6d289363966c3d0433c2530a7c123dbe80234b68cec0dcd78e117a519de",
+   "L02-15_45.shx": "b49c3883776468b1922c598c410f368540811d23e43c2a2852e61a2918c65afa"
+  }
+ },
+ "prefectural_survey/L02-15_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-15/L02-15_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-15_46.xml": "818976d925dd5e13f59c99fc39e0efda6d0cb81ff47c31eb499e9fc3ddc2668b",
+   "L02-15_46.dbf": "d638622c1ce51125ceec1802c75f781cacd29168cba66712d62962910b91f94c",
+   "L02-15_46.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-15_46.shp": "1e54f7c1a07e1478a16fca85e42d09e992afb42983f586b970a2391ca6e0404e",
+   "L02-15_46.shx": "6b06e3923e9c1ddeb341f8b48dbe66f62244be0c2de20d080d39203b98bf7a39"
+  }
+ },
+ "prefectural_survey/L02-16_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-16/L02-16_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-16_40.xml": "881720598606add4e440f2d7e400d27ee422e8901a721b06e67acdaf323fb451",
+   "L02-16_40.dbf": "a522ec2c089a0212a5a28b66c00403f26f7564f794b16ecec9c1be8157f6b64a",
+   "L02-16_40.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-16_40.shp": "11a3089c1ca7332b8fce68df8576f478d6896a5e2497780fe65539c3984c9cd1",
+   "L02-16_40.shx": "54e224b68cb4273d739580cf58429f88142afc97522093c3a2f4dea2f1cd162b"
+  }
+ },
+ "prefectural_survey/L02-16_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-16/L02-16_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-16_41.xml": "7d4a6892ce52c30a423e2bbd157a9aae8f154be2ef0cf72edccc8ba8d893f855",
+   "L02-16_41.dbf": "a574e8d4cdddc344fa92640a69940b95a5fbd1cf813a09794d941ef81b056be7",
+   "L02-16_41.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-16_41.shp": "119359fcbbca0573415c678ff5aedcf86be5871ce80d3d565690b36bcfd1f10a",
+   "L02-16_41.shx": "db75a851e7ebf74ad31af4f2f2df8e43db787576f7dead22f4ab679cc2d7536d"
+  }
+ },
+ "prefectural_survey/L02-16_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-16/L02-16_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-16_42.xml": "86d0238ec3267773cfa189bddc77b1ee6b50ac235f1d2d8bd547eeb89a49e764",
+   "L02-16_42.dbf": "6a47c73b4d1ee025c8c4fb7b0d49ce1adf5ff74d68349b5efa5c191111960c82",
+   "L02-16_42.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-16_42.shp": "213900cbcaef0bd65702131593b5949ff86d426d2fdacde268a9891bbf50086d",
+   "L02-16_42.shx": "6c91713353cacf9bd1e09294f7c8bf43ae1476d679b85cff0b4df59cdde3d431"
+  }
+ },
+ "prefectural_survey/L02-16_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-16/L02-16_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-16_43.xml": "075162591f805cb5f3fa9a9f35161a527944d75bebd676f913e46dc3deb282d6",
+   "L02-16_43.dbf": "bed2c9196713b0087f37568bba5760226377d0609b005d1b508af545b974ed7b",
+   "L02-16_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-16_43.shp": "cce1ed0b7c387682f16ee7054f23a50fad850d1b58f9b8012538f9aab86dff08",
+   "L02-16_43.shx": "08d847c32e947ae83e1d3d42556d1a783cff8c3281493112749fd78f20aae077"
+  }
+ },
+ "prefectural_survey/L02-16_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-16/L02-16_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-16_44.xml": "62506bab002fbfbeb5e22b5eb53be3a75f11654dd1e18b243d518372be0f0667",
+   "L02-16_44.dbf": "999932374c552be9cbf13915519a6dc1df9a7495ca9c2e5ac6ba381a01f9aaf4",
+   "L02-16_44.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-16_44.shp": "c9062eb133a29df50a90727cdd4ecf7cc18756d11b79c160f0a59c8f33556053",
+   "L02-16_44.shx": "defd5d0fcefda3ad04f8c5a4d97af7713abfc07fb0279fcce25d3de6722a1af4"
+  }
+ },
+ "prefectural_survey/L02-16_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-16/L02-16_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-16_45.xml": "e019351ec83daa8b1f612e1d6bf2bf7422d7f88698974392f12c7b881b687327",
+   "L02-16_45.dbf": "041de5ae37c223ee432f0284f77b3c955ece858375297904fe63314327fc57c9",
+   "L02-16_45.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-16_45.shp": "9d7613f6096251aa0f8a57d30fa73a87e7b9850e18e9c6d83539d5c6ebfd0854",
+   "L02-16_45.shx": "b49c3883776468b1922c598c410f368540811d23e43c2a2852e61a2918c65afa"
+  }
+ },
+ "prefectural_survey/L02-16_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-16/L02-16_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-16_46.xml": "05ec7501f5bdb697c9cdf492734e8b6fb05088da6582b4468bc70cf80b5fb9f0",
+   "L02-16_46.dbf": "eb44ad072884417a31a754999ad83b6705fa5eb871061b842f245fb8d189113d",
+   "L02-16_46.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-16_46.shp": "b2716f5adff3dbc05e8457e0500363bd6a39a4e79d01bcbf4f154a633efac7ee",
+   "L02-16_46.shx": "6b06e3923e9c1ddeb341f8b48dbe66f62244be0c2de20d080d39203b98bf7a39"
+  }
+ },
+ "prefectural_survey/L02-17_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-17/L02-17_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-17_40.xml": "46fec2060bd643f6ed3b23edb6bf8861ab134c4b77410b62136fe6cb8b6146e3",
+   "L02-17_40.dbf": "1cad9ac25a8d20fbd2032426d24ac430c59b1922a0393668d7c7cba232b6c8e7",
+   "L02-17_40.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-17_40.shp": "05715e687c2ef4594436cf603a029d9f9e40b84401387dce0e46b22944d6c2aa",
+   "L02-17_40.shx": "54e224b68cb4273d739580cf58429f88142afc97522093c3a2f4dea2f1cd162b"
+  }
+ },
+ "prefectural_survey/L02-17_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-17/L02-17_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-17_41.xml": "3737a5a6ed0f155f5ec7e26927d5c45a2b055be08ab02504e1b25cd14a1ca325",
+   "L02-17_41.dbf": "757fb24597a8d5660e5fcfa2bddf28a63ebe7f61fb877d46ad007a6d16a463c6",
+   "L02-17_41.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-17_41.shp": "9d0c942d3d300e0cc8e19aca7e9fd9f2ff9fa92f855ff216890a7ce913317d39",
+   "L02-17_41.shx": "e4928b5ecdfb5e14f307661e3162c66f12fa58435917ddc419efa9fa352cd16d"
+  }
+ },
+ "prefectural_survey/L02-17_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-17/L02-17_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-17_42.xml": "057a11b2cd635674276b1afe8703f3e12990475224f350cfb024eae8c0bda765",
+   "L02-17_42.dbf": "470301a506e6c7ab561fc10e3c9cdb0f08aeca0a258b4b99603c64dd036d4b5a",
+   "L02-17_42.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-17_42.shp": "422cc812a0320f7345b089bb0f07354fd4742e12cf7b44378c7b563e50d18bd4",
+   "L02-17_42.shx": "6c91713353cacf9bd1e09294f7c8bf43ae1476d679b85cff0b4df59cdde3d431"
+  }
+ },
+ "prefectural_survey/L02-17_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-17/L02-17_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-17_43.xml": "9cb6e65568401a9da71600be3d896a6941df8dd61f00a8523543ad73b697613f",
+   "L02-17_43.dbf": "d31a649baf47f1aa9bfc068697a0a114a3c5aab03f310d0b3612e774cbf26511",
+   "L02-17_43.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-17_43.shp": "70551b9a802bebc66374388020eef547f6a03951ccc66e3d10589bae9082044f",
+   "L02-17_43.shx": "76b85e4d193ff1706d11480ed655b1c76edb0ab1199fc5a142c3e67bd2ba274d"
+  }
+ },
+ "prefectural_survey/L02-17_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-17/L02-17_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-17_44.xml": "535615961edae05f88a7500926b88b44bc0d3369bb04cada6b12a4739cc1ce22",
+   "L02-17_44.dbf": "51d4af3bc4deabfb857d37c86d7e5bdab578030ece11f27094727e3d6c738090",
+   "L02-17_44.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-17_44.shp": "0a36dcf226887daed55073aeafda201b0a89c0d462bb914471eb49ee0a7766b0",
+   "L02-17_44.shx": "defd5d0fcefda3ad04f8c5a4d97af7713abfc07fb0279fcce25d3de6722a1af4"
+  }
+ },
+ "prefectural_survey/L02-17_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-17/L02-17_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-17_45.xml": "c6b861b667ac20bfcab456d7d5cf4b24300398bfe883e9360ffac2eaeaeb8816",
+   "L02-17_45.dbf": "7c6a06e61cd5802f08181f498e8e80e5a69b84323966d2284b079df6d20eb88d",
+   "L02-17_45.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-17_45.shp": "87bfd888998216af3bc4e7db7569c8da2ea5c1b850b5c9035297ffeccd39110d",
+   "L02-17_45.shx": "b49c3883776468b1922c598c410f368540811d23e43c2a2852e61a2918c65afa"
+  }
+ },
+ "prefectural_survey/L02-17_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-17/L02-17_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-17_46.xml": "d1bea9ff33a8d5bcfc683a5b3dcf9d387a8e7623822e3e5b2a907b05d9a3fe11",
+   "L02-17_46.dbf": "c47747fe870261ff70538c42f18bb611a87c6ac4826564763e3bcebffd5455ee",
+   "L02-17_46.prj": "d1de156bb748892db7642d045767629921ea76cc06597e25cea2411b12e7b0b2",
+   "L02-17_46.shp": "ab3da6762eb9a60c1d85b8eea6a9aaa357b3a2368a7c35aa8ef0ef203d062c4c",
+   "L02-17_46.shx": "d70fb1519ab8e4af67cb06aeeede2ee2513d67e304458f21b3eb6190d7c430f2"
+  }
+ },
+ "prefectural_survey/L02-18_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-18/L02-18_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-18_40.xml": "47697bc166321abc2689ac1c987c25cd6761005c62ab8576f1a13f87d3c611da",
+   "L02-18_40.geojson": "03e1dfb7ad5b0eb45af815361f81aa3b61b7d7221e16f8874c532cadb241eb5b"
+  }
+ },
+ "prefectural_survey/L02-18_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-18/L02-18_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-18_41.xml": "f926b7d9b524af02c8c698388bd2dfa35d877b4e0ff92738c8d339d10305504b",
+   "L02-18_41.geojson": "3ef3470d4a37e2c2b098f88455a867afd040e173e792a47934ca0ccb05f2b721"
+  }
+ },
+ "prefectural_survey/L02-18_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-18/L02-18_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-18_42.xml": "f52e88fbab4e1ebfd69f7aa7ebd5d3201a8c2f10ad014c1614f1691043e29268",
+   "L02-18_42.geojson": "d88621befa0920707fb9ee9322ad8f753426d059795206811780a26f8e6a74e2"
+  }
+ },
+ "prefectural_survey/L02-18_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-18/L02-18_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-18_43.xml": "915d3f605372ea9970645408bb0ecee0937771d7e4fb667f50a333259c3c3b89",
+   "L02-18_43.geojson": "12f7e2c9d456cd9068ab0af46058bd7cdcb9fe56f911e3e51fa4eb4f6f29b47c"
+  }
+ },
+ "prefectural_survey/L02-18_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-18/L02-18_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-18_44.xml": "b08fc4d569ded5267755488633db258e0c2938b81ab0d4c9f5ef0824c56b5ed6",
+   "L02-18_44.geojson": "4d7be88dba47a58d5b0d37736f100681734d7d4044fc92fdb6f6586ce5a22051"
+  }
+ },
+ "prefectural_survey/L02-18_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-18/L02-18_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-18_45.xml": "a7b64a282ebfde9563f42f057e7b1ae574941f6e85cd8cc05be0fc1357df0606",
+   "L02-18_45.geojson": "0a82c1768106dbbb9b9a64430e837dbbe71f2b4b3b6aa4c9860d02019517d726"
+  }
+ },
+ "prefectural_survey/L02-18_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-18/L02-18_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-18_46.xml": "1f6327f69fdb33f3b8f1c39f873c805dcf369789e40ce1a896a5c955b6314ae3",
+   "L02-18_46.geojson": "c81572b9f04c775e00acb8fe8c41f2289f5f59c631b154952346488cd87d6e61"
+  }
+ },
+ "prefectural_survey/L02-19_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-19/L02-19_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-19_40.xml": "713fc99eac13634b1381ba1dcdb2db0331c6043946d57c0f77ceaba10fdac83f",
+   "L02-19_40.geojson": "149e0c45db9f5c773a91bcbe78f05f9a1c13215cfd9d70eb2a8b98fddb2983ea"
+  }
+ },
+ "prefectural_survey/L02-19_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-19/L02-19_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-19_41.xml": "b8ff6d3a646ba5f52065550a97188d4f6f4f3d4b56208fbb33f13e79d0f2bbde",
+   "L02-19_41.geojson": "2f775a10b5c77fbc87d79138f748fb772789ff74674427ef7f83f00430c9d9c8"
+  }
+ },
+ "prefectural_survey/L02-19_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-19/L02-19_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-19_42.xml": "9b6e19832795e66a316e22290daa07caa12e0ece56aa802f3d6219aebabc96f1",
+   "L02-19_42.geojson": "3dad778c54c5bbb77c79e3e2c1efbc9424d2790346f81735e00cb300785e5b20"
+  }
+ },
+ "prefectural_survey/L02-19_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-19/L02-19_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-19_43.xml": "53f3409136c8b892cb38c75dec18c174858e14905be7d769046cd937410829b0",
+   "L02-19_43.geojson": "121b9d3660477d2c838c4bf3e0fc1b63e550c26de295c03540b12e2ec27051e5"
+  }
+ },
+ "prefectural_survey/L02-19_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-19/L02-19_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-19_44.xml": "47d583ba3850232a3b6c9757685b220ff29964a2f866b3e96532d5d4a58f806d",
+   "L02-19_44.geojson": "341aa43ec96c49e345c4bbf52abf5f52bca219498b059661d23391346a6f6607"
+  }
+ },
+ "prefectural_survey/L02-19_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-19/L02-19_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-19_45.xml": "d07e3769d34e557fb5147e4f3ce7a49fbaa7c697f42e5f9ecd93c8cc8c9bc25c",
+   "L02-19_45.geojson": "e63327fd89fbfc575a2062b2df9802fd4a9cb164e35b443debdb53aba0798068"
+  }
+ },
+ "prefectural_survey/L02-19_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-19/L02-19_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-19_46.xml": "3aef6b71b8a9326349a294b8c6a4ab2427e89018fd3e4bfa4a6ee6944afbb93a",
+   "L02-19_46.geojson": "7d77957f04ea3bcf2dbcd954238c178010fb867d7bfad269e23da858c70e1248"
+  }
+ },
+ "prefectural_survey/L02-20_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-20/L02-20_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-20_40.xml": "f37b43f3a812a767399c9f832f1d1324362e6253906919ed05df2bfa276d9c2a",
+   "L02-20_40.geojson": "d1fde197bb3fc7fe7423f610a69175b2c4906c67d2fd2c9f71fbeebbf43da66b"
+  }
+ },
+ "prefectural_survey/L02-20_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-20/L02-20_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-20_41.xml": "f963b6763d514b0d258a8099b521261175dce18796e1444ce05ca299911875ea",
+   "L02-20_41.geojson": "cc35af99a410dbe46d94688a375cf2700d847f758bd96a740180d2d857aa3269"
+  }
+ },
+ "prefectural_survey/L02-20_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-20/L02-20_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-20_42.xml": "dddb60fc7a0f1deeb837f5a8e9422de8143bf3ffbacbcf388179878095d34017",
+   "L02-20_42.geojson": "238c210e25e59dfdb02800cfe1b34c9ff3965c8c835214de2d73c6db3e73c43f"
+  }
+ },
+ "prefectural_survey/L02-20_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-20/L02-20_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-20_43.xml": "043d1835ea68487ed0f803e9c3b587e33c5d707a4b2fcc57b696fcd8ee05fe7d",
+   "L02-20_43.geojson": "90391732c73aae6af64ca625eff7c749f59b6b4fdd4032e4b8b57171795fad5e"
+  }
+ },
+ "prefectural_survey/L02-20_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-20/L02-20_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-20_44.xml": "da5e190d4d81bb0f1cc7ff02bf2b35be8ba54e8751cf1346f86286d199a81bce",
+   "L02-20_44.geojson": "a1aa9ca436915c56241c7590f7a5415ce62d3f4762c86f4080bd327a4dde6835"
+  }
+ },
+ "prefectural_survey/L02-20_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-20/L02-20_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-20_45.xml": "cbaf5420ca3c8c9d9cb54ddae5661c19874a776fb8493e6ba28f185ed26162d5",
+   "L02-20_45.geojson": "3d7d873731983ea6b8ebf460bde4e6c15a43ce7dbf6267c83de7e78fbf656f5c"
+  }
+ },
+ "prefectural_survey/L02-20_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-20/L02-20_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-20_46.xml": "c2eca2a1296867c1ed66e864a77de229a4c7d625eb48ea884bf04b2b281633d9",
+   "L02-20_46.geojson": "91c5469a61d3d25329ed3d05968cfb1a629c6a1d243cd2186adf9bff2347b7fa"
+  }
+ },
+ "prefectural_survey/L02-21_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-21/L02-21_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-21_40.xml": "88b830472b58ef163f5439f0d38ddd9db7e0a8025a9b90ef0fe2c0fe19880f25",
+   "L02_21_40.geojson": "e88ea45393fdb5cb84ed6cf04ab693ce66cf8569de12bd60aea3007a42bc31d7"
+  }
+ },
+ "prefectural_survey/L02-21_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-21/L02-21_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-21_41.xml": "137d3d5392ea036fd31bc0e3a30f86ea14b47f7e9d2dc5108d97b01073cc2066",
+   "L02_21_41.geojson": "f6bfd166ce0f0ccd637c8cc05ec4d37ffa45af1b8f6ab2c1e1ebf27445ca7664"
+  }
+ },
+ "prefectural_survey/L02-21_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-21/L02-21_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-21_42.xml": "f0888f415fa186d9c9fa23d883944d96aacbf440222c29f4529f8f1774ab1682",
+   "L02_21_42.geojson": "9cfc10f838da65ebcaf79205f655371aa9b96e95e2d997371c1f2873b7f0e658"
+  }
+ },
+ "prefectural_survey/L02-21_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-21/L02-21_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-21_43.xml": "d7cb6c1c2c7793cabc0a99e013ecf76629caef3b1a0b263e578d1b51af9f87d3",
+   "L02_21_43.geojson": "7b786f6e453329d76408d9f5826140355b374b931c4ebdf8938ff4d0790275fc"
+  }
+ },
+ "prefectural_survey/L02-21_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-21/L02-21_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-21_44.xml": "1f5956e50fb5f8b4538538fe3b88f8e0f5534cefc1d2beeaedcc14c6a0f53dc0",
+   "L02_21_44.geojson": "d780a2630fad783123900a0eba240eb000a4e8ac9f650257ba6b7d2a4e0ef21f"
+  }
+ },
+ "prefectural_survey/L02-21_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-21/L02-21_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-21_45.xml": "4d1a501b127f3adc5197301d5d28a22ffaced50e72adb5168e11471a2aff33de",
+   "L02_21_45.geojson": "4602df1568a28325faee226feda5bb14c550ae5cd9b566a4d66d958ee3c71b62"
+  }
+ },
+ "prefectural_survey/L02-21_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-21/L02-21_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-21_46.xml": "9730f20380a4df77193ecdf42ff8198c7ad1c12c3eb254560977c5f2e2431839",
+   "L02_21_46.geojson": "d6645ff45a42de2af7489dfebc60b52a38201a6fb3a2cf1c8e2c06ba46024167"
+  }
+ },
+ "prefectural_survey/L02-22_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-22/L02-22_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-22_40.xml": "65f6e40178745f8c827f11b1cdb9b59e954e3150dfe8a067772b167a75e9fc16",
+   "L02-22_40.geojson": "801b5eeda69fd4d2f961813e74a1a70b89127812a9302020f5ef60b567ff512e"
+  }
+ },
+ "prefectural_survey/L02-22_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-22/L02-22_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-22_41.xml": "1fbb788653f84b0697e5c6ea4e07db7f0955757a109df4abc65ae53e2670a57b",
+   "L02-22_41.geojson": "03d8e832485b2c0a9e54ca65064c13aa57ea08d3012ac93e124f008799e73689"
+  }
+ },
+ "prefectural_survey/L02-22_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-22/L02-22_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-22_42.xml": "03f9ac1836a38e88316f43df76758e5301ac4aa2482bf3d422f0c85f7a7400cb",
+   "L02-22_42.geojson": "360bd4e3afd46ce695d9c402564d9de549b19caae7633d07578e25b87e151342"
+  }
+ },
+ "prefectural_survey/L02-22_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-22/L02-22_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-22_43.xml": "8e82a9e8b59fbf8e5b842929d0db001cb95c2b31f2b8d52abfd20db07e7cadfd",
+   "L02-22_43.geojson": "ffaf0f73390c638c0bcaed7a2c348240dfdf7980c29e8e50a622b9d87966aba7"
+  }
+ },
+ "prefectural_survey/L02-22_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-22/L02-22_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-22_44.xml": "eaedf8f7e78b4f1f233880c0d43e731fa0934205885c54b951ed820ab86bb20e",
+   "L02-22_44.geojson": "f4759a526808ee53de626388a8ee9316d1d05c8273102057f8b92e358c51c955"
+  }
+ },
+ "prefectural_survey/L02-22_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-22/L02-22_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-22_45.xml": "ea9bf929c5b6addc5d93b73ca12d78737efedac41c945f6a1933f7a665205579",
+   "L02-22_45.geojson": "4b346cf849058ebe4adf313dbcd47134017fac08f9f99185fa0fa43034728645"
+  }
+ },
+ "prefectural_survey/L02-22_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-22/L02-22_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-22_46.xml": "9d3321def05a6194285b07a7c8f7e0865600b33d6f5d8cc60f372f763c258860",
+   "L02-22_46.geojson": "6727e2cd3fa73a04c40acf60b78659cbc9cecd3b4aab6be8cb120660b20d2e85"
+  }
+ },
+ "prefectural_survey/L02-23_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-23/L02-23_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-23_40.xml": "807870f93aa9a2a98ad57035c7c518299ce01fde407d0ddbbdb9003e2dbaf404",
+   "L02-23_40.geojson": "94646cbdd0f27536bf94f446b5d6f5734cc7e7959faa4ae770a0da566d4094f9"
+  }
+ },
+ "prefectural_survey/L02-23_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-23/L02-23_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-23_41.xml": "cf14c11268ac92a89509be6eb252b4f545620723d5d506b284f7c2c5b9292b3c",
+   "L02-23_41.geojson": "c66d89810a25f61ae8d3352f20c4d780c7b1fbfc2c703fbfdf52e748445a3f57"
+  }
+ },
+ "prefectural_survey/L02-23_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-23/L02-23_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-23_42.xml": "9977f035dd642fc4a3a5b73eec637c468ec66d1250e1726c841e380b52a9b003",
+   "L02-23_42.geojson": "66546cc3774bc1ece0c88e1f9e15ff76235507e2e8360a5720bdbee34a2df696"
+  }
+ },
+ "prefectural_survey/L02-23_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-23/L02-23_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-23_43.xml": "54c099e9033e6c7621abff541cdff6c7662c691cbbf796b3b4136be36aaed38b",
+   "L02-23_43.geojson": "885fd714b72b96113945b9f03ea13167c29a8ddf5f06e41c1187b567c85bc7f4"
+  }
+ },
+ "prefectural_survey/L02-23_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-23/L02-23_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-23_44.xml": "f7b88cef09ade470e2fccce5a466365a358a4ea50aaed0dae7aff2ea986535f3",
+   "L02-23_44.geojson": "e3ff91837bad2834b7deb6c9bf1ee6720fc6f26575824a0c3336ec9902ca0570"
+  }
+ },
+ "prefectural_survey/L02-23_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-23/L02-23_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-23_45.xml": "aa62769449dcb4563d99ce2457fc8b5a80a2282301a9a03872bebf0a44508218",
+   "L02-23_45.geojson": "b5d0ea8bbc64bc419d60ca337a2f460d8706b57ca09ef9db488c78bf701a4376"
+  }
+ },
+ "prefectural_survey/L02-23_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-23/L02-23_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-23_46.xml": "afe2584818b93ad32db620aacec88f4b61b75384685f0291801de73c5d345c1b",
+   "L02-23_46.geojson": "975e20f303f201fdcce1036eea880ae9019e79cdf3321c6bcc7dc71df1ed39ee"
+  }
+ },
+ "prefectural_survey/L02-24_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-24/L02-24_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-24_40.xml": "84136667979fdf9d30b8b22701bfacbf8055e2555e5ee0f4e93ddb62abfd4e82",
+   "L02-24_40.geojson": "feb243a19edda54fde80874870f94c3a92d0b61a78bfc8d10e4b4857b972c908"
+  }
+ },
+ "prefectural_survey/L02-24_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-24/L02-24_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-24_41.xml": "7ac44a723ff7723f58cba514ffc52ff31242df2a2aff8cb4419f68aeb43e861e",
+   "L02-24_41.geojson": "48b7bc45871033bab8cd96f141cd68cd15231d440e06e3b85b96f63dca4f0a1f"
+  }
+ },
+ "prefectural_survey/L02-24_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-24/L02-24_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-24_42.xml": "6c09c41da9ec72bd3deaa7785e14321eaa74cc7fae90cc0f2a63fd23c7b80bc7",
+   "L02-24_42.geojson": "2a54d8db846aa8947be543acf2be4f0288193229eee0fdfed20d5d8bd823a969"
+  }
+ },
+ "prefectural_survey/L02-24_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-24/L02-24_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-24_43.xml": "c8ce8b254eb98ff8f317bda8a3a062e0af2a41f583b386cc12bdbf1230a2fcfb",
+   "L02-24_43.geojson": "cdb9dc39380d766d440fed07c770761dded723a42b1fd79424acf8da280f4c8e"
+  }
+ },
+ "prefectural_survey/L02-24_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-24/L02-24_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-24_44.xml": "8206eef788b6e19b451a279e5f02c899bee2d5e544be3825c23b0ff1e5c382cd",
+   "L02-24_44.geojson": "e2b93f75f6e48a1fb043bf6e13679ff8ca0da1c3a80eec4726d5208a0440d3a2"
+  }
+ },
+ "prefectural_survey/L02-24_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-24/L02-24_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-24_45.xml": "32e805d2a62b52ef7aef55d9d80d0e73465054f1fb7380615a1efac5202a46aa",
+   "L02-24_45.geojson": "95d490e622eb4a00e44987724904fd941140b73b77fc2cdbca49e0e6c4aabc4b"
+  }
+ },
+ "prefectural_survey/L02-24_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-24/L02-24_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-24_46.xml": "0b473c9faa5cb8367ac3121b2f13f9146d335854d897d9f163360365553e993a",
+   "L02-24_46.geojson": "c93236d11f5b11e6e82c88302b2804951d82f03f33355bd29ff01da578f7ea18"
+  }
+ },
+ "prefectural_survey/L02-25_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-25/L02-25_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-25_40.xml": "3e66e3f62fd4d8deaa6a16ba8cef3b404c36f675e5084505a736b7093e2e32f9",
+   "L02-25_40.geojson": "24aedd0fafd491951bb9d71d7764ba1df549c814b9eb301f300fc1e825fc8ecd"
+  }
+ },
+ "prefectural_survey/L02-25_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-25/L02-25_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-25_41.xml": "0e4129e084d3060358f8fd78646cc7271b38c42628da96c0c798e13dd2a8cefa",
+   "L02-25_41.geojson": "c19d3abbe138cccc0c496dcb0d32f8cae7b5c9cc1c679f1011482bb90fecc82b"
+  }
+ },
+ "prefectural_survey/L02-25_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-25/L02-25_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-25_42.xml": "e8fc6c19485d100f8a5479950c068855538448f60ee8aa55a23a5c606ff7e2d7",
+   "L02-25_42.geojson": "e4e2582ea984972e18a282d5ac6b44adecda820c0f97849e50d419ecfc638028"
+  }
+ },
+ "prefectural_survey/L02-25_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-25/L02-25_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-25_43.xml": "f2f476d8b51ceb45779479d4f298978efc0242ff7549a8a8bee2536effd94217",
+   "L02-25_43.geojson": "4daf962e86ff2912ad91832cd02a7b8d3d0bd5b3ee8ff920d83e66d2716abaa5"
+  }
+ },
+ "prefectural_survey/L02-25_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-25/L02-25_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-25_44.xml": "149a6b749ae220d51643ced4ba15526183e02e9d5d5133b7a0bdc35c33b35dd7",
+   "L02-25_44.geojson": "4d26b71b6965763fc5df02b05693136ec27b248594f09f29ba485ccf62648a72"
+  }
+ },
+ "prefectural_survey/L02-25_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-25/L02-25_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-25_45.xml": "7856bb5c3e8e782ab7cf9f670dd530b7bed4fe97b9b9c0948c335b224ea48e02",
+   "L02-25_45.geojson": "525d24e21028c2f9ba8b162d54aa7e30fd70448c6a745b7a6b32e92c56f28ff0"
+  }
+ },
+ "prefectural_survey/L02-25_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-25/L02-25_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-25_46.xml": "21f188fef5c3b7194ff343d29655b79644683a1e87b598692c31e07310a257fc",
+   "L02-25_46.geojson": "6313bdd9b4bd24fa85505edb6ea4e53d478d2e6a2cc2486df7cd7af6423d29f7"
+  }
+ },
+ "prefectural_survey/L02-26_40_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-26/L02-26_40_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-26_40.xml": "0e76dd11f2d7a196e8c0611db5a701610c45115008ae34046f6aa860373c397b",
+   "L02-26_40.geojson": "4fd2b46a617390476f46cba9e3ecd914c9432de88ed559135adad0a89bd0b31f"
+  }
+ },
+ "prefectural_survey/L02-26_41_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-26/L02-26_41_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-26_41.xml": "88f8ec0c3258787e74d7f659401a139e2ddf6e6c519f6d97bdd1abb87414ca99",
+   "L02-26_41.geojson": "89b4d466d00a0eca78bd1c532f58ad1b4262be81d8c7de42e4eb75b50aec1ded"
+  }
+ },
+ "prefectural_survey/L02-26_42_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-26/L02-26_42_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-26_42.xml": "8894795f238d79974602eb5d698a28020e2b76404bb38a3075d38b592017a5cc",
+   "L02-26_42.geojson": "c155506171123b44609ead7e835fbb06c66c3e01d14e9e64a5810cd471723cd7"
+  }
+ },
+ "prefectural_survey/L02-26_43_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-26/L02-26_43_GML.zip",
+  "downloaded": "before manifest",
+  "sha256": {
+   "KS-META-L02-26_43.xml": "0e1de7c5a871aad42b24e713b49b35d4b76fa07afcf466c4f121dec3630a628a",
+   "L02-26_43.geojson": "bbae344899453c74c91f884fb68e8bffbfd6cfaf21f83095d4cf0f854f29a444"
+  }
+ },
+ "prefectural_survey/L02-26_44_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-26/L02-26_44_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-26_44.xml": "2a6c41dd4f0c43103500d32411b00bad2ac1ecd1a8969a3e9090cc44576a555e",
+   "L02-26_44.geojson": "d3f5e115cba72bc6a6815f8b39661b73e89ae360b4dcbb4b16332359c6b7eb66"
+  }
+ },
+ "prefectural_survey/L02-26_45_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-26/L02-26_45_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-26_45.xml": "54247d0cfa6ce510000048ed68e2659a305478c411bf2a76bb78df86abbaadf7",
+   "L02-26_45.geojson": "106f5408e73822b0a9b08034e2c0829a8149e8fdddee76c385334226d105135f"
+  }
+ },
+ "prefectural_survey/L02-26_46_GML": {
+  "url": "https://nlftp.mlit.go.jp/ksj/gml/data/L02/L02-26/L02-26_46_GML.zip",
+  "downloaded": "2026-10-14",
+  "sha256": {
+   "KS-META-L02-26_46.xml": "9bdda02e43af133b1113e24260e93f1ba2b3f46990f19d47340adecaf2b7c4af",
+   "L02-26_46.geojson": "20092633e36b1233d2fd05bed98e98f6cfd2b8c890a819e480db418df63383ab"
+  }
+ }
+}

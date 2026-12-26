@@ -1,5 +1,5 @@
 """
-MLIT Chika-Kouji (地価公示) benchmark land prices, Kumamoto Prefecture.
+MLIT Chika-Kouji (地価公示) benchmark land prices, Kyushu prefectures.
 
 The national survey, valued January 1, 2019-2026 releases. Loading, plot
 linkage and validation are shared with the prefectural survey in
@@ -21,22 +21,23 @@ SURVEY = lps.Survey(
     years=config.YEARS,
     schemas=config._SCHEMA,
     valuation_month=1,
-    stage1_path=config.STAGE1_PATH,
 )
 
 
-def load_years() -> dict[int, pd.DataFrame]:
-    """All raw years, parsed and with plot_ids assigned."""
-    return lps.load_years(SURVEY)
+def load_years(pref_code: str = config.KUMAMOTO) -> dict[int, pd.DataFrame]:
+    """All raw years for a prefecture, parsed and with plot_ids assigned."""
+    return lps.load_years(SURVEY.for_prefecture(pref_code))
 
 
-def transitions(frames: dict[int, pd.DataFrame] | None = None) -> pd.DataFrame:
+def transitions(frames: dict[int, pd.DataFrame] | None = None, pref_code: str = config.KUMAMOTO) -> pd.DataFrame:
     """Validated year-over-year transitions."""
-    frames = frames if frames is not None else load_years()
-    return lps.validate(SURVEY, lps.build_transitions(SURVEY, frames))
+    survey = SURVEY.for_prefecture(pref_code)
+    frames = frames if frames is not None else load_years(pref_code)
+    return lps.validate(survey, lps.build_transitions(survey, frames))
 
 
-def price_history(frames: dict[int, pd.DataFrame], release_year: int, first_year: int) -> pd.DataFrame:
+def price_history(frames: dict[int, pd.DataFrame], release_year: int, first_year: int,
+                  pref_code: str = config.KUMAMOTO) -> pd.DataFrame:
     """
     Long-format (plot_id, year, price) history for every plot in one release,
     from first_year up to release_year, read from the history columns MLIT
@@ -50,10 +51,11 @@ def price_history(frames: dict[int, pd.DataFrame], release_year: int, first_year
         raise ValueError(f"No history columns defined for {release_year}.")
 
     plot_ids = frames[release_year].set_index("number")["plot_id"]
-    with open(SURVEY.data_path(release_year), encoding="utf-8-sig") as fh:
+    survey = SURVEY.for_prefecture(pref_code)
+    with open(survey.data_path(release_year), encoding="utf-8-sig") as fh:
         features = json.load(fh)["features"]
 
-    cols = SURVEY.schema_for_year(release_year)
+    cols = survey.schema_for_year(release_year)
     rows = []
     for feat in features:
         p = feat["properties"]

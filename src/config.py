@@ -12,11 +12,16 @@ import os
 # ── Paths ──────────────────────────────────────────────────────────────────
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
-MODEL_DIR = os.path.join(BASE_DIR, "models")
-
 RAW_DIR = os.path.join(DATA_DIR, "raw")
-PROCESSED_DIR = os.path.join(DATA_DIR, "processed")
-ANALYSIS_DIR = os.path.join(DATA_DIR, "analysis")
+REFERENCE_DIR = os.path.join(DATA_DIR, "reference")
+
+# Everything the pipeline writes lives under OUTPUT_ROOT (the repository by
+# default). Tests point it at a temporary folder so they never overwrite the
+# committed figures.
+OUTPUT_ROOT = os.environ.get("JASM_OUTPUT_ROOT", BASE_DIR)
+MODEL_DIR = os.path.join(OUTPUT_ROOT, "models")
+PROCESSED_DIR = os.path.join(OUTPUT_ROOT, "data", "processed")
+ANALYSIS_DIR = os.path.join(OUTPUT_ROOT, "data", "analysis")
 
 CHIKA_KOUJI_RAW_DIR = os.path.join(RAW_DIR, "chika_kouji")
 PREFECTURAL_SURVEY_RAW_DIR = os.path.join(RAW_DIR, "prefectural_survey")
@@ -28,17 +33,23 @@ STAGE2_GEOPARQUET_PATH = os.path.join(PROCESSED_DIR, "stage2.geoparquet")
 STAGE1_L02_PATH = os.path.join(PROCESSED_DIR, "stage1_l02.csv")
 STAGE2_L02_PATH = os.path.join(PROCESSED_DIR, "stage2_l02.csv")
 COMMON_SITES_PATH = os.path.join(PROCESSED_DIR, "common_sites.csv")
+# Every plot-year price from both surveys in all Kyushu prefectures, plus the
+# L01 2013-2018 history: the single source the fab-impact stage reads.
+PLOT_PRICES_PATH = os.path.join(PROCESSED_DIR, "plot_prices.parquet")
 SPATIAL_DIAGNOSTICS_PATH = os.path.join(ANALYSIS_DIR, "spatial_diagnostics.json")
 FORECAST_PREDICTIONS_PATH = os.path.join(ANALYSIS_DIR, "forecast_predictions.csv")
 
-BEST_MODEL_PATH = os.path.join(MODEL_DIR, "best_model.pkl")
 FORECAST_MODEL_PATH = os.path.join(MODEL_DIR, "forecast_model.pkl")
 BEST_MODEL_NAME_PATH = os.path.join(MODEL_DIR, "best_model_name.txt")
 MODEL_COMPARISON_PATH = os.path.join(ANALYSIS_DIR, "model_comparison.csv")
+BACKTEST_PATH = os.path.join(ANALYSIS_DIR, "backtest.csv")
+PERMUTATION_IMPORTANCE_PATH = os.path.join(ANALYSIS_DIR, "permutation_importance.csv")
+LOCATION_ABLATION_PATH = os.path.join(ANALYSIS_DIR, "location_ablation.csv")
 
 # Figures embedded in the README are committed, unlike other outputs.
-FIGURES_DIR = os.path.join(BASE_DIR, "docs", "figures")
+FIGURES_DIR = os.path.join(OUTPUT_ROOT, "docs", "figures")
 CHART_PATH = os.path.join(FIGURES_DIR, "feature_importance.png")
+BACKTEST_FIGURE = os.path.join(FIGURES_DIR, "backtest.png")
 
 # ── Coordinate reference systems ─────────────────────────────────────────────
 WGS84 = "EPSG:4326"
@@ -57,6 +68,18 @@ L02_YEARS = list(range(2015, 2027))  # L02 (prefectural survey, valued July 1); 
 # western Amakusa islands and the eastern Aso villages.
 LAT_MIN, LAT_MAX = 32.0, 33.25
 LON_MIN, LON_MAX = 129.9, 131.4
+
+# The other Kyushu prefectures supply the comparison group for the fab-impact
+# analysis: far enough away not to be affected by the fab, and with periurban
+# land like the fab towns.
+KUMAMOTO = "43"
+KYUSHU_CONTROL_PREFS = ["40", "41", "42", "44", "45", "46"]
+PREF_NAMES = {"40": "Fukuoka", "41": "Saga", "42": "Nagasaki", "43": "Kumamoto",
+              "44": "Oita", "45": "Miyazaki", "46": "Kagoshima"}
+# Coarse box for the comparison prefectures, including Kagoshima's southern
+# islands; like the Kumamoto box it only catches garbled coordinates.
+KYUSHU_LAT_MIN, KYUSHU_LAT_MAX = 24.0, 34.8   # north edge: Tsushima (Nagasaki) reaches 34.7 N
+KYUSHU_LON_MIN, KYUSHU_LON_MAX = 128.0, 132.5
 
 # WGS84 centroid of the JASM (TSMC/Sony/Denso JV) semiconductor fab site,
 # Kikuyo-cho, Kumamoto.
@@ -168,7 +191,8 @@ LAND_USE_CODES = {
 
 # 都市計画区域区分: urbanization promotion area, urbanization control area,
 # and planning areas with no such split.
-PLANNING_AREAS = {"市街化": "urbanization", "調区": "control", "非線引": "undivided", "都計外": "outside"}
+PLANNING_AREAS = {"市街化": "urbanization", "調区": "control", "非線引": "undivided", "都計外": "outside",
+                  "準都計": "quasi-planning"}  # 準都計 appears in Fukuoka, Saga and Oita only
 
 # JIS X 0402 municipality codes present in Kumamoto prefecture (43) dataset.
 #
@@ -242,7 +266,6 @@ FEATURE_COLS = [
     "latitude",
     "longitude",
     "past_year_price",
-    "valuation_year",
     "lot_area_m2",
     "station_distance_m",
     "road_width_m",
@@ -253,6 +276,9 @@ FEATURE_COLS = [
     "flood_risk_class",
     "in_landslide_zone",
 ]
+# Location features: a model without them shows how much it relies on where a
+# plot is, which in this period largely means "near the fab".
+LOCATION_COLS = ["distance_to_jasm_km", "latitude", "longitude"]
 TARGET_COL = "target_price_pct_change"
 
 RF_PARAMS = dict(n_estimators=300, max_depth=7, min_samples_split=5, random_state=42, n_jobs=-1)

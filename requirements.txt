@@ -14,10 +14,11 @@ shapely==2.1.2
 pyproj==3.7.2
 pyarrow==24.0.0    # geoparquet I/O
 
-# Spatial statistics (Moran's I) and the difference-in-differences regression
+# Spatial statistics (Moran's I) and the difference-in-differences regressions
 esda==2.9.0
 libpysal==4.14.1
-statsmodels==0.14.6
+pyfixest==0.60.0       # fixed-effects regressions
+statsmodels==0.14.6    # reference regression in the tests
 
 # Dev / testing
 pytest==9.1.1
